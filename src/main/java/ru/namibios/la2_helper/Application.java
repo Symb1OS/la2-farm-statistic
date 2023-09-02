@@ -157,7 +157,7 @@ public class Application {
         time = time * 1000 * 60;
         logger.info("time: {} ms", time);
 
-        logger.info("wait {}} ms..", startDelay);
+        logger.info("wait {} ms..", startDelay);
         Thread.sleep(startDelay);
 
         logger.info("screen start");
