@@ -1,0 +1,173 @@
+package ru.namibios.la2_helper;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.awt.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Objects;
+
+public class Application {
+    private static final Logger logger = LoggerFactory.getLogger(Application.class);
+    private static String personName = null;
+    private static String location = null;
+    private static Long time = null;
+
+    private static Integer fullScreenX = null;
+    private static Integer fullScreenY = null;
+
+    private static Integer zoneX = null;
+    private static Integer zoneY = null;
+    private static Integer zoneW = null;
+    private static Integer zoneH = null;
+
+    private static Integer startDelay = 0;
+
+    private static void property() throws IOException {
+        List<String> configFile = Files.readAllLines(Paths.get("config"));
+
+        for (String line : configFile) {
+            if (line.isEmpty() || line.startsWith("#")) {
+                continue;
+            }
+
+            String[] split = line.split(":");
+
+            String property = split[0];
+            String value = split[1];
+
+            if (property.equals("name")) {
+                personName = value;
+                logger.info("personName: {}", personName);
+            }
+            if (property.equals("time")) {
+                time = Long.parseLong(value);
+                logger.info("time: {}", personName);
+            }
+
+            if (property.equals("location")) {
+                location = value;
+                logger.info("location: {}", location);
+            }
+
+            if (property.equals("fullscreen_x")) {
+                fullScreenX = Integer.parseInt(value);
+                logger.info("fullscreen_x: {}", fullScreenX);
+            }
+
+            if (property.equals("fullscreen_y")) {
+                fullScreenY = Integer.parseInt(value);
+                logger.info("fullscreen_y: {}", fullScreenY);
+            }
+
+            if (property.equals("zone_x")) {
+                zoneX = Integer.parseInt(value);
+                logger.info("zone_x: {}", zoneX);
+            }
+
+            if (property.equals("zone_y")) {
+                zoneY = Integer.parseInt(value);
+                logger.info("zone_y: {}", zoneY);
+            }
+
+            if (property.equals("zone_w")) {
+                zoneW = Integer.parseInt(value);
+                logger.info("zone_w: {}", zoneW);
+            }
+
+            if (property.equals("zone_h")) {
+                zoneH = Integer.parseInt(value);
+                logger.info("zone_h: {}", zoneH);
+            }
+
+            if (property.equals("start_delay")) {
+                startDelay = Integer.parseInt(value);
+                logger.info("start_delay: {}", startDelay);
+            }
+
+        }
+
+        checkProperty();
+
+        FULL_SCREEN = new Rectangle(0, 0, fullScreenX, fullScreenY);
+
+        ZONE = new Rectangle(zoneX, zoneY, zoneW, zoneH);
+
+    }
+
+    private static void checkProperty() throws IOException {
+        if (personName == null) {
+            logger.error("person name must not be null");
+            System.exit(1);
+        }
+
+        if (time == null) {
+            logger.error("time must not be null");
+            System.exit(1);
+        }
+
+        if (location == null) {
+            logger.error("location must not be null");
+            System.exit(1);
+        }
+
+        if (Objects.isNull(fullScreenX) || Objects.isNull(fullScreenY) ) {
+            logger.error("fullScreen must not be null");
+            System.exit(1);
+        }
+
+        if (Objects.isNull(zoneX) || Objects.isNull(zoneY) || Objects.isNull(zoneW) || Objects.isNull(zoneH) ) {
+            logger.error("zone must not be null");
+            System.exit(1);
+        }
+
+        Path personFolder = Paths.get(MyPath.RESOURCES, personName);
+        if (!Files.exists(personFolder)) {
+            logger.info("create dir: {}", personFolder);
+            Files.createDirectories(personFolder);
+        }
+    }
+
+    private static void screen(Rectangle zone) throws AWTException {
+        Screen screen = new Screen(zone, false);
+        screen.saveImage(personName, time, location, "f");
+    }
+
+    private static void screen(Rectangle zone, Rectangle sub) throws AWTException {
+        Screen screen = new Screen(zone, false);
+        screen.toZone(sub);
+        screen.saveImage(personName, time, location, "z");
+    }
+
+    private static Rectangle FULL_SCREEN;
+    private static Rectangle ZONE = new Rectangle(0, 0, 100, 100);
+
+    public static void main(String[] args) throws IOException, AWTException, InterruptedException {
+
+        logger.info("start");
+
+        property();
+
+        checkProperty();
+
+        time = time * 1000 * 60;
+        logger.info("time: {} ms", time);
+
+        logger.info("wait {}} ms..", startDelay);
+        Thread.sleep(startDelay);
+
+        logger.info("screen start");
+
+        Thread.sleep(time);
+
+        screen(FULL_SCREEN);
+        screen(FULL_SCREEN, ZONE);
+
+        logger.info("stop");
+
+    }
+}

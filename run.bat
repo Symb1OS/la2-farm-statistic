@@ -1,0 +1,1 @@
+java -classpath la2-helper-1.0.jar;libs\* ru.namibios.la2_helper.Application
