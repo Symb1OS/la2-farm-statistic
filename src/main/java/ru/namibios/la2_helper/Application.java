@@ -29,6 +29,7 @@ public class Application {
     private static Integer zoneH = null;
 
     private static Integer startDelay = 0;
+    private static Integer printTimer = 0;
 
     private static void property() throws IOException {
         List<String> configFile = Files.readAllLines(Paths.get("config"));
@@ -49,7 +50,7 @@ public class Application {
             }
             if (property.equals("time")) {
                 time = Long.parseLong(value);
-                logger.info("time: {}", personName);
+                logger.info("time: {}", time);
             }
 
             if (property.equals("location")) {
@@ -90,6 +91,11 @@ public class Application {
             if (property.equals("start_delay")) {
                 startDelay = Integer.parseInt(value);
                 logger.info("start_delay: {}", startDelay);
+            }
+
+            if (property.equals("print_timer")) {
+                printTimer = Integer.parseInt(value);
+                logger.info("print_timer: {}", printTimer);
             }
 
         }
@@ -149,9 +155,26 @@ public class Application {
     private static Rectangle FULL_SCREEN;
     private static Rectangle ZONE = new Rectangle(0, 0, 100, 100);
 
+    private static void timer() throws InterruptedException {
+        logger.info("start timer");
+
+        long start = System.currentTimeMillis();
+        while (true) {
+            long current = System.currentTimeMillis();
+            long dif = current - start;
+            if ((int) dif % 5000 == 0) {
+                logger.info("{} seconds", ((time - dif) / 1000));
+                Thread.sleep(1000);
+            }
+            if (dif >= time)
+                break;
+        }
+        logger.info("stop timer");
+    }
+
     public static void main(String[] args) throws IOException, AWTException, InterruptedException {
 
-        logger.info("start");
+        logger.info("start application");
 
         property();
 
@@ -163,14 +186,12 @@ public class Application {
         logger.info("wait {} ms..", startDelay);
         Thread.sleep(startDelay);
 
-        logger.info("screen start");
-
-        Thread.sleep(time);
+        timer();
 
         screen(FULL_SCREEN);
         screen(FULL_SCREEN, ZONE);
 
-        logger.info("stop");
+        logger.info("stop application");
 
     }
 }
