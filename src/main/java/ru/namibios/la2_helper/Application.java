@@ -13,6 +13,9 @@ import java.util.Objects;
 
 public class Application {
     private static final Logger logger = LoggerFactory.getLogger(Application.class);
+
+    public static final String RESOURCES = "resources/";
+
     private static String personName = null;
     private static String location = null;
     private static Long time = null;
@@ -125,7 +128,7 @@ public class Application {
             System.exit(1);
         }
 
-        Path personFolder = Paths.get(MyPath.RESOURCES, personName);
+        Path personFolder = Paths.get(RESOURCES, personName);
         if (!Files.exists(personFolder)) {
             logger.info("create dir: {}", personFolder);
             Files.createDirectories(personFolder);
