@@ -38,7 +38,7 @@
     </properties>
 
     <build>
-
+        <finalName>la2-helper</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
