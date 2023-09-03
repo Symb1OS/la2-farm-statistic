@@ -88,7 +88,7 @@ public class Screen {
         try {
 
             String pattern = String.format("%s_%s_%s_%s.jpg",  location, time/1000/60, DateUtils.getYYYY_MM_DD_HH_MM_SS_S(), zone);
-            String filename = Application.RESOURCES + folder + "/" +pattern;
+            String filename = Config.instance().getResources() + folder + "/" +pattern;
             File file = new File(filename);
             file.mkdirs();
 
