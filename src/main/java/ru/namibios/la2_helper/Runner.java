@@ -4,23 +4,37 @@ import lombok.Data;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.swing.*;
 import java.awt.*;
+import java.io.BufferedReader;
+import java.util.concurrent.TimeUnit;
 
 @Data
 public class Runner implements Runnable {
 
     private static final Logger logger = LoggerFactory.getLogger(Runner.class);
-
     private String personName;
     private Long time;
+    private JTextField timeField;
     private Integer startDelay;
     private String location;
+    private long start = 0;
+    private long dif = 0;
+    private long timer = 0;
+    private boolean isRunning;
+    private boolean isInterrupt;
 
-    public Runner(String personName, Long time, Integer startDelay, String location) {
-        this.personName = personName;
+    public Runner(Long time, JTextField timeField) {
         this.time = time;
-        this.startDelay = startDelay;
-        this.location = location;
+        this.timeField = timeField;
+        this.timer = time;
+
+        this.isRunning = true;
+        this.isInterrupt = false;
+
+        this.personName = Config.instance().getPersonName();
+        this.location = Config.instance().getLocation();
+        this.startDelay = Config.instance().getStartDelay();
     }
 
     private void screen(Rectangle zone, Rectangle sub) throws AWTException {
@@ -32,21 +46,30 @@ public class Runner implements Runnable {
         }
     }
 
-    private void timer(Long time) throws InterruptedException {
-        logger.info("start timer");
+    private boolean update() {
+        long current = System.currentTimeMillis();
+        long dif = current - start;
 
-        long start = System.currentTimeMillis();
-        while (true) {
-            long current = System.currentTimeMillis();
-            long dif = current - start;
-            if ((int) dif % 5000 == 0) {
-                logger.info("{} seconds", ((time - dif) / 1000));
-                Thread.sleep(1000);
-            }
-            if (dif >= time)
-                break;
+        timer = time - dif;
+
+        if (timer <= 0) {
+            logger.info("timer ended");
+            return false;
         }
-        logger.info("stop timer");
+
+        if (isInterrupt) {
+            logger.info("timer stopped");
+            return false;
+        }
+
+        return true;
+    }
+
+    private void render() {
+        long minutes = TimeUnit.MILLISECONDS.toMinutes(timer);
+        long seconds = TimeUnit.MILLISECONDS.toSeconds( timer  % 60000);
+
+        timeField.setText(String.format("%s:%s", minutes, seconds));
     }
 
     @Override
@@ -57,13 +80,15 @@ public class Runner implements Runnable {
         try {
 
             logger.info("time: {} ms", time);
-            logger.info("wait {} ms..", startDelay);
 
-            Thread.sleep(startDelay);
+            start = System.currentTimeMillis();
+            while (update()) {
+                render();
+            }
 
-            timer(time);
-
-            screen(Config.instance().getFullScreen(), Config.instance().getZone());
+            if (!isInterrupt) {
+                screen(Config.instance().getFullScreen(), Config.instance().getZone());
+            }
 
         } catch (Exception e) {
             logger.error("",e);

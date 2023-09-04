@@ -10,16 +10,10 @@ public class Application {
 
         logger.info("start application");
 
-        String personName = Config.instance().getPersonName();
-        String location = Config.instance().getLocation();
         Long time = Config.instance().getTime();
-        Integer startDelay = Config.instance().getStartDelay();
 
-        time = time * 1000 * 60;
         logger.info("time: {} ms", time);
-
-        Runner runner = new Runner(personName, time, startDelay, location);
-        runner.run();
+        new Gui(time);
 
         logger.info("stop application");
 
