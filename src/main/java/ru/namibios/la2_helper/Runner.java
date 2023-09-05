@@ -24,7 +24,7 @@ public class Runner implements Runnable {
     private boolean isRunning;
     private boolean isInterrupt;
 
-    public Runner(Long time, JTextField timeField) {
+    public Runner(Long time, String personName, String location, JTextField timeField) {
         this.time = time;
         this.timeField = timeField;
         this.timer = time;
@@ -32,8 +32,8 @@ public class Runner implements Runnable {
         this.isRunning = true;
         this.isInterrupt = false;
 
-        this.personName = Config.instance().getPersonName();
-        this.location = Config.instance().getLocation();
+        this.personName = personName;
+        this.location = location;
         this.startDelay = Config.instance().getStartDelay();
     }
 
