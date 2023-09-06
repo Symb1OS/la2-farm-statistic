@@ -6,7 +6,6 @@ import org.slf4j.LoggerFactory;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.BufferedReader;
 import java.util.concurrent.TimeUnit;
 
 @Data

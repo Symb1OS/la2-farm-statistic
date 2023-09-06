@@ -7,11 +7,8 @@ time:5
 # задержка перед стартом
 start_delay:2000
 
-# как часто выводить таймер в консоль (5000 - каждые 5 секунд)
-print_timer:5000
-
 # локация
-location:логово_антараса
+location:location
 
 # Разрешение экрана
 fullscreen_x:2560
@@ -22,3 +19,11 @@ zone_x:0
 zone_y:850
 zone_w:1000
 zone_h:590
+
+#характеристики персонажа
+profession:profession
+lvl: 0
+p_atk: 0
+p_def: 0
+m_atk: 0
+m_def: 0

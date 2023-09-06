@@ -11,7 +11,7 @@ public class Gui extends JFrame {
 
     private Runner runner;
 
-    public Gui(long timer) throws HeadlessException {
+    public Gui() throws HeadlessException {
 
         Font timesRoman = new Font("TimesRoman", Font.BOLD, 22);
 
@@ -26,7 +26,7 @@ public class Gui extends JFrame {
         locationField = new JTextField(Config.instance().getLocation());
 
         JLabel timeLabel = new JLabel("Timer: ");
-        timeField = new JTextField(String.valueOf(timer));
+        timeField = new JTextField(String.valueOf((long) Config.instance().getTime()));
         timeField.setFont(timesRoman);
         timeField.setHorizontalAlignment(SwingConstants.CENTER);
 

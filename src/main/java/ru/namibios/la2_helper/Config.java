@@ -6,22 +6,26 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.awt.*;
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-import java.util.Objects;
 
 @Data
 public class Config {
     private static final Logger logger = LoggerFactory.getLogger(Config.class);
-
     public String resources = "resources/";
 
     private String personName;
     private String location;
     private Long time;
+
+    private String profession;
+    private Integer lvl;
+    private Integer pAtk;
+    private Integer mAtk;
+    private Integer pDef;
+    private Integer mDef;
 
     private Integer fullScreenX;
     private Integer fullScreenY;
@@ -32,7 +36,6 @@ public class Config {
     private Integer zoneH;
 
     private Integer startDelay = 0;
-    private Integer printTimer = 0;
 
     private static Config instance;
 
@@ -51,73 +54,61 @@ public class Config {
                 }
 
                 String[] split = line.split(":");
-
-                String property = split[0];
-                String value = split[1];
-
-                if (property.equals("name")) {
-                    personName = value;
-                    logger.info("personName: {}", personName);
-                }
-                if (property.equals("time")) {
-                    time = Long.parseLong(value);
-                    logger.info("time: {}", time);
-                }
-
-                if (property.equals("location")) {
-                    location = value;
-                    logger.info("location: {}", location);
-                }
-
-                if (property.equals("fullscreen_x")) {
-                    fullScreenX = Integer.parseInt(value);
-                    logger.info("fullscreen_x: {}", fullScreenX);
-                }
-
-                if (property.equals("fullscreen_y")) {
-                    fullScreenY = Integer.parseInt(value);
-                    logger.info("fullscreen_y: {}", fullScreenY);
-                }
-
-                if (property.equals("zone_x")) {
-                    zoneX = Integer.parseInt(value);
-                    logger.info("zone_x: {}", zoneX);
-                }
-
-                if (property.equals("zone_y")) {
-                    zoneY = Integer.parseInt(value);
-                    logger.info("zone_y: {}", zoneY);
-                }
-
-                if (property.equals("zone_w")) {
-                    zoneW = Integer.parseInt(value);
-                    logger.info("zone_w: {}", zoneW);
-                }
-
-                if (property.equals("zone_h")) {
-                    zoneH = Integer.parseInt(value);
-                    logger.info("zone_h: {}", zoneH);
-                }
-
-                if (property.equals("start_delay")) {
-                    startDelay = Integer.parseInt(value);
-                    logger.info("start_delay: {}", startDelay);
-                }
-
-                if (property.equals("print_timer")) {
-                    printTimer = Integer.parseInt(value);
-                    logger.info("print_timer: {}", printTimer);
-                }
-
+                System.setProperty(split[0], split[1].trim());
             }
 
-            checkProperty();
+            personName = System.getProperty("name");
+            logger.info("personName: {}", personName);
+
+            time = Long.valueOf(System.getProperty("time", "0"));
+            logger.info("time: {}", time);
+
+            location = System.getProperty("location");
+            logger.info("location: {}", location);
+
+            fullScreenX = Integer.valueOf(System.getProperty("fullscreen_x"));
+            logger.info("fullscreen_x: {}", fullScreenX);
+
+            fullScreenY = Integer.valueOf(System.getProperty("fullscreen_y"));
+            logger.info("fullscreen_y: {}", fullScreenY);
+
+            zoneX = Integer.valueOf(System.getProperty("zone_x"));
+            logger.info("zone_x: {}", zoneX);
+
+            zoneY = Integer.valueOf(System.getProperty("zone_y"));
+            logger.info("zone_y: {}", zoneY);
+
+            zoneW = Integer.valueOf(System.getProperty("zone_w"));
+            logger.info("zone_w: {}", zoneW);
+
+            zoneH = Integer.valueOf(System.getProperty("zone_h"));
+            logger.info("zone_h: {}", zoneH);
+
+            startDelay = Integer.valueOf(System.getProperty("start_delay"));
+            logger.info("start_delay: {}", startDelay);
+
+            profession = System.getProperty("profession", "profession");
+            logger.info("profession: {}", startDelay);
+
+            lvl = Integer.valueOf(System.getProperty("lvl", "0"));
+
+            pAtk = Integer.valueOf(System.getProperty("p_atk", "0"));
+            mAtk = Integer.valueOf(System.getProperty("m_atk", "0"));
+            pDef = Integer.valueOf(System.getProperty("p_def", "0"));
+            mDef = Integer.valueOf(System.getProperty("m_def", "0"));
 
             fullScreen = new Rectangle(0, 0, fullScreenX, fullScreenY);
 
             zone = new Rectangle(zoneX, zoneY, zoneW, zoneH);
 
+            Path personFolder = Paths.get(resources, personName);
+            if (!Files.exists(personFolder)) {
+                logger.info("create dir: {}", personFolder);
+                Files.createDirectories(personFolder);
+            }
+
         } catch (Exception e) {
+            logger.error("", e);
             throw new RuntimeException();
         }
 
@@ -130,39 +121,6 @@ public class Config {
             instance = new Config();
         }
         return instance;
-    }
-
-    private void checkProperty() throws IOException {
-        if (personName == null) {
-            logger.error("person name must not be null");
-            System.exit(1);
-        }
-
-        if (time == null) {
-            logger.error("time must not be null");
-            System.exit(1);
-        }
-
-        if (location == null) {
-            logger.error("location must not be null");
-            System.exit(1);
-        }
-
-        if (Objects.isNull(fullScreenX) || Objects.isNull(fullScreenY) ) {
-            logger.error("fullScreen must not be null");
-            System.exit(1);
-        }
-
-        if (Objects.isNull(zoneX) || Objects.isNull(zoneY) || Objects.isNull(zoneW) || Objects.isNull(zoneH) ) {
-            logger.error("zone must not be null");
-            System.exit(1);
-        }
-
-        Path personFolder = Paths.get(resources, personName);
-        if (!Files.exists(personFolder)) {
-            logger.info("create dir: {}", personFolder);
-            Files.createDirectories(personFolder);
-        }
     }
 
 }

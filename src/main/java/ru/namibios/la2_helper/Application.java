@@ -10,10 +10,7 @@ public class Application {
 
         logger.info("start application");
 
-        Long time = Config.instance().getTime();
-
-        logger.info("time: {} ms", time);
-        new Gui(time);
+        new Gui();
 
         logger.info("stop application");
 
