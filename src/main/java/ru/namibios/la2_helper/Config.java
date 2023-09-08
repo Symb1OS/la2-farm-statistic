@@ -13,13 +13,12 @@ import java.util.List;
 
 @Data
 public class Config {
+
     private static final Logger logger = LoggerFactory.getLogger(Config.class);
+
     public String resources = "resources/";
 
-    private String personName;
-    private String location;
-    private Long time;
-
+    private String profile;
     private String profession;
     private Integer lvl;
     private Integer pAtk;
@@ -35,8 +34,6 @@ public class Config {
     private Integer zoneW;
     private Integer zoneH;
 
-    private Integer startDelay = 0;
-
     private static Config instance;
 
     private Rectangle fullScreen;
@@ -46,7 +43,10 @@ public class Config {
 
         try {
 
-            List<String> configFile = Files.readAllLines(Paths.get("config"));
+            profile = System.getProperty("profile");
+
+            List<String> configFile = Files.readAllLines(Paths.get(System.getProperty("configFile")));
+            configFile.addAll(Files.readAllLines(Paths.get(profile)));
 
             for (String line : configFile) {
                 if (line.isEmpty() || line.startsWith("#")) {
@@ -56,15 +56,6 @@ public class Config {
                 String[] split = line.split(":");
                 System.setProperty(split[0], split[1].trim());
             }
-
-            personName = System.getProperty("name");
-            logger.info("personName: {}", personName);
-
-            time = Long.valueOf(System.getProperty("time", "0"));
-            logger.info("time: {}", time);
-
-            location = System.getProperty("location");
-            logger.info("location: {}", location);
 
             fullScreenX = Integer.valueOf(System.getProperty("fullscreen_x"));
             logger.info("fullscreen_x: {}", fullScreenX);
@@ -84,11 +75,8 @@ public class Config {
             zoneH = Integer.valueOf(System.getProperty("zone_h"));
             logger.info("zone_h: {}", zoneH);
 
-            startDelay = Integer.valueOf(System.getProperty("start_delay"));
-            logger.info("start_delay: {}", startDelay);
-
-            profession = System.getProperty("profession", "profession");
-            logger.info("profession: {}", startDelay);
+            profession = System.getProperty("class", "unknown");
+            logger.info("profession: {}", profession);
 
             lvl = Integer.valueOf(System.getProperty("lvl", "0"));
 
@@ -101,7 +89,7 @@ public class Config {
 
             zone = new Rectangle(zoneX, zoneY, zoneW, zoneH);
 
-            Path personFolder = Paths.get(resources, personName);
+            Path personFolder = Paths.get(resources, profile);
             if (!Files.exists(personFolder)) {
                 logger.info("create dir: {}", personFolder);
                 Files.createDirectories(personFolder);

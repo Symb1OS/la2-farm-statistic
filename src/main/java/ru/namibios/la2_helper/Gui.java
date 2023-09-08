@@ -5,7 +5,7 @@ import java.awt.*;
 
 public class Gui extends JFrame {
 
-    private JTextField personNameField;
+    private JTextField profile;
     private JTextField locationField;
     private JTextField timeField;
 
@@ -19,46 +19,47 @@ public class Gui extends JFrame {
 
         contentPane.setLayout(new GridLayout(4,1));
 
-        JLabel personNameLabel = new JLabel("Nickname: ");
-        personNameField = new JTextField(Config.instance().getPersonName());
+        JLabel professionNameLabel = new JLabel("profile: ");
+        profile = new JTextField(Config.instance().getProfile());
+        profile.setEditable(false);
 
         JLabel locationLabel = new JLabel("Location: ");
-        locationField = new JTextField(Config.instance().getLocation());
+        locationField = new JTextField();
 
         JLabel timeLabel = new JLabel("Timer: ");
-        timeField = new JTextField(String.valueOf((long) Config.instance().getTime()));
+        timeField = new JTextField("5");
         timeField.setFont(timesRoman);
         timeField.setHorizontalAlignment(SwingConstants.CENTER);
 
-        Long time = Config.instance().getTime() * 1000 * 60;
+        contentPane.add(professionNameLabel);
+        contentPane.add(profile);
 
-        contentPane.add(personNameLabel, BorderLayout.NORTH);
-        contentPane.add(personNameField, BorderLayout.NORTH);
+        contentPane.add(locationLabel);
+        contentPane.add(locationField);
 
-        contentPane.add(locationLabel, BorderLayout.NORTH);
-        contentPane.add(locationField, BorderLayout.NORTH);
-
-        contentPane.add(timeLabel, BorderLayout.NORTH);
-        contentPane.add(timeField, BorderLayout.CENTER);
+        contentPane.add(timeLabel);
+        contentPane.add(timeField);
 
         JButton startBtn = new JButton("start");
         startBtn.addActionListener(e -> {
-            runner = new Runner(time, personNameField.getText(), locationField.getText(), timeField);
+            runner = new Runner(locationField, timeField);
             new Thread(runner).start();
         });
 
         JButton stopBtn = new JButton("stop");
         stopBtn.addActionListener(e -> {
-            runner.setInterrupt(true);
+            if (runner != null) {
+                runner.setInterrupt(true);
+            }
         });
 
         Container buttons = new Container();
         buttons.setLayout(new FlowLayout());
-        buttons.add(startBtn, BorderLayout.SOUTH);
-        buttons.add(stopBtn, BorderLayout.SOUTH);
+        buttons.add(startBtn);
+        buttons.add(stopBtn);
 
-        contentPane.add(startBtn, BorderLayout.SOUTH);
-        contentPane.add(stopBtn, BorderLayout.SOUTH);
+        contentPane.add(startBtn);
+        contentPane.add(stopBtn);
 
         setBounds(new Rectangle(10,800,300,150));
 

@@ -12,36 +12,36 @@ import java.util.concurrent.TimeUnit;
 public class Runner implements Runnable {
 
     private static final Logger logger = LoggerFactory.getLogger(Runner.class);
-    private String personName;
+
     private Long time;
     private JTextField timeField;
-    private Integer startDelay;
     private String location;
+
     private long start = 0;
     private long dif = 0;
     private long timer = 0;
+
     private boolean isRunning;
     private boolean isInterrupt;
 
-    public Runner(Long time, String personName, String location, JTextField timeField) {
-        this.time = time;
+    public Runner(JTextField locationField, JTextField timeField) {
         this.timeField = timeField;
+
+        this.time = Long.parseLong(timeField.getText()) * 1000 * 60;
         this.timer = time;
 
         this.isRunning = true;
         this.isInterrupt = false;
 
-        this.personName = personName;
-        this.location = location;
-        this.startDelay = Config.instance().getStartDelay();
+        this.location = locationField.getText().isEmpty() ? "unknown" : locationField.getText();
     }
 
     private void screen(Rectangle zone, Rectangle sub) throws AWTException {
         Screen screen = new Screen(zone, false);
-        screen.saveImage(personName, time, location, "f");
+        screen.saveImage(Config.instance().getProfile(), time, location, "f");
         if (sub != null) {
             screen.toZone(sub);
-            screen.saveImage(personName, time, location, "z");
+            screen.saveImage(Config.instance().getProfile(), time, location, "z");
         }
     }
 
