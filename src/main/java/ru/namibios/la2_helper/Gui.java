@@ -20,7 +20,7 @@ public class Gui extends JFrame {
         contentPane.setLayout(new GridLayout(4,1));
 
         JLabel professionNameLabel = new JLabel("Profile: ");
-        profile = new JTextField(Config.instance().getProfile());
+        profile = new JTextField(Config.instance().getProfile().getProfileName());
         profile.setEditable(false);
 
         JLabel locationLabel = new JLabel("Location: ");

@@ -2,6 +2,7 @@ package ru.namibios.la2_helper;
 
 
 import lombok.Data;
+import lombok.ToString;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,13 +19,7 @@ public class Config {
 
     public String resources = "resources/";
 
-    private String profile;
-    private String profession;
-    private Integer lvl;
-    private Integer pAtk;
-    private Integer mAtk;
-    private Integer pDef;
-    private Integer mDef;
+    private Profile profile;
 
     private Integer fullScreenX;
     private Integer fullScreenY;
@@ -39,14 +34,29 @@ public class Config {
     private Rectangle fullScreen;
     private Rectangle zone;
 
+    @Data
+    @ToString
+    class Profile {
+        private String profileName;
+        private String profession;
+        private Integer lvl;
+        private Integer pAtk;
+        private Integer mAtk;
+        private Integer pDef;
+        private Integer mDef;
+    }
+
     public Config() {
 
         try {
 
-            profile = System.getProperty("profile");
+            profile = new Profile();
+
+            profile.setProfileName(System.getProperty("profile"));
 
             List<String> configFile = Files.readAllLines(Paths.get(System.getProperty("configFile")));
-            configFile.addAll(Files.readAllLines(Paths.get(profile)));
+            configFile.addAll(Files.readAllLines(Paths.get(profile.getProfileName())));
+
 
             for (String line : configFile) {
                 if (line.isEmpty() || line.startsWith("#")) {
@@ -75,21 +85,20 @@ public class Config {
             zoneH = Integer.valueOf(System.getProperty("zone_h"));
             logger.info("zone_h: {}", zoneH);
 
-            profession = System.getProperty("class", "unknown");
-            logger.info("profession: {}", profession);
+            profile.setProfession(System.getProperty("class", "unknown"));
+            profile.setLvl(Integer.valueOf(System.getProperty("lvl", "0")));
+            profile.setPAtk(Integer.valueOf(System.getProperty("p_atk", "0")));
+            profile.setMAtk(Integer.valueOf(System.getProperty("m_atk", "0")));
+            profile.setPDef(Integer.valueOf(System.getProperty("p_def", "0")));
+            profile.setMDef(Integer.valueOf(System.getProperty("m_def", "0")));
 
-            lvl = Integer.valueOf(System.getProperty("lvl", "0"));
-
-            pAtk = Integer.valueOf(System.getProperty("p_atk", "0"));
-            mAtk = Integer.valueOf(System.getProperty("m_atk", "0"));
-            pDef = Integer.valueOf(System.getProperty("p_def", "0"));
-            mDef = Integer.valueOf(System.getProperty("m_def", "0"));
+            logger.info(profile.toString());
 
             fullScreen = new Rectangle(0, 0, fullScreenX, fullScreenY);
 
             zone = new Rectangle(zoneX, zoneY, zoneW, zoneH);
 
-            Path personFolder = Paths.get(resources, profile);
+            Path personFolder = Paths.get(resources, profile.getProfileName());
             if (!Files.exists(personFolder)) {
                 logger.info("create dir: {}", personFolder);
                 Files.createDirectories(personFolder);

@@ -38,7 +38,7 @@ public class Runner implements Runnable {
 
     private void screen(Rectangle zone, Rectangle sub) throws AWTException {
         Screen screen = new Screen(zone, false);
-        screen.saveImage(Config.instance().getProfile(), time, location, "f");
+        screen.saveImage(Config.instance().getProfile().getProfileName(), time, location, "f");
         if (sub != null) {
             try {
                 screen.toZone(sub);
