@@ -69,6 +69,10 @@ public class Screen {
         return screenShot.getSubimage(zone.x, zone.y, zone.width, zone.height);
     }
 
+    public BufferedImage getScreenShot() {
+        return screenShot;
+    }
+
     private void makeGray() {
         for (int x = 0; x < screenShot.getWidth(); ++x)
             for (int y = 0; y < screenShot.getHeight(); ++y) {
@@ -88,6 +92,23 @@ public class Screen {
         try {
 
             String pattern = String.format("%s_%s_%s_%s.jpg",  Utils.replaceSpace(location), time/1000/60, DateUtils.getYYYY_MM_DD_HH_MM_SS_S(), zone);
+            String filename = Config.instance().getResources() + folder + "/" +pattern;
+            File file = new File(filename);
+            file.mkdirs();
+
+            ImageIO.write(screenShot, "jpg", file);
+
+        } catch (IOException e) {
+            logger.error("Exception " + e);
+        }
+    }
+
+    public void saveImageLoot(String folder, Long time, String location, String zone, String adena, String exp, String lCoin) {
+
+        try {
+
+            String format = "adena_%s__exp_%s__lcoin_%s__%s__%s__%s.jpg";
+            String pattern = String.format(format,  adena, exp, lCoin, Utils.replaceSpace(location), time/1000/60, DateUtils.getYYYY_MM_DD_HH_MM_SS_S(), zone);
             String filename = Config.instance().getResources() + folder + "/" +pattern;
             File file = new File(filename);
             file.mkdirs();

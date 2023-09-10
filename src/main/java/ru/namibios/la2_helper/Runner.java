@@ -42,6 +42,11 @@ public class Runner implements Runnable {
         if (sub != null) {
             screen.toZone(sub);
             screen.saveImage(Config.instance().getProfile(), time, location, "z");
+            try {
+                new Result(screen, time, location);
+            } catch (Exception e) {
+                logger.error("", e);
+            }
         }
     }
 

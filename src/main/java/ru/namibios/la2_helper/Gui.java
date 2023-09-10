@@ -19,7 +19,7 @@ public class Gui extends JFrame {
 
         contentPane.setLayout(new GridLayout(4,1));
 
-        JLabel professionNameLabel = new JLabel("profile: ");
+        JLabel professionNameLabel = new JLabel("Profile: ");
         profile = new JTextField(Config.instance().getProfile());
         profile.setEditable(false);
 
@@ -50,6 +50,7 @@ public class Gui extends JFrame {
         stopBtn.addActionListener(e -> {
             if (runner != null) {
                 runner.setInterrupt(true);
+                timeField.setText("5");
             }
         });
 
