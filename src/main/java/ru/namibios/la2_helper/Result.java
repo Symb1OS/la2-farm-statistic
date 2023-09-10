@@ -38,6 +38,7 @@ public class Result extends JFrame {
             String expValue = exp.getText().trim().isEmpty() ? "0" : exp.getText().trim();
             String lCoinValue = lCoin.getText().trim().isEmpty() ? "0" : lCoin.getText().trim();
             screen.saveImageLoot(Config.instance().getProfile(), time, location, "l", adenaValue, expValue, lCoinValue);
+            dispose();
         });
 
         contentPane.add(container, BorderLayout.NORTH);
