@@ -67,11 +67,15 @@ public class Config {
                 System.setProperty(split[0], split[1].trim());
             }
 
-            fullScreenX = Integer.valueOf(System.getProperty("fullscreen_x"));
-            logger.info("fullscreen_x: {}", fullScreenX);
+            Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+            int width = (int) screenSize.getWidth();
+            int height = (int) screenSize.getHeight();
 
-            fullScreenY = Integer.valueOf(System.getProperty("fullscreen_y"));
-            logger.info("fullscreen_y: {}", fullScreenY);
+            fullScreenX = width;
+            logger.info("fullscreen_x: {}", width);
+
+            fullScreenY = height;
+            logger.info("fullscreen_y: {}", height);
 
             zoneX = Integer.valueOf(System.getProperty("zone_x"));
             logger.info("zone_x: {}", zoneX);

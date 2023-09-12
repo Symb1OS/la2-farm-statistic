@@ -21,7 +21,8 @@ public class Application {
         System.setProperty("configFile", configFile);
         System.setProperty("profile", profileName);
 
-        new Gui();
+        Gui gui = new Gui();
+        gui.init();
 
         logger.info("stop application");
 

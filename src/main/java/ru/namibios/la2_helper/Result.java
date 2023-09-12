@@ -6,11 +6,11 @@ import java.io.IOException;
 
 public class Result extends JFrame {
 
-    private JTextField exp = new JTextField();
+    JTextField exp = new JTextField();
 
-    private JTextField adena = new JTextField();
+    JTextField adena = new JTextField();
 
-    private JTextField lCoin = new JTextField();
+    JTextField lCoin = new JTextField();
 
     public Result(Screen screen, Long time, String location) throws HeadlessException {
 

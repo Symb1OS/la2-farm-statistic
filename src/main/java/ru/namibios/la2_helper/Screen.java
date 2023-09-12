@@ -87,6 +87,19 @@ public class Screen {
             }
     }
 
+    public void saveImage(String folder, String name) {
+        try {
+            String filename = Config.instance().getResources() + folder + "/" + name;
+            File file = new File(filename);
+            file.mkdirs();
+
+            ImageIO.write(screenShot, "jpg", file);
+
+        } catch (IOException e) {
+            logger.error("Exception " + e);
+        }
+    }
+
     public void saveImage(String folder, Long time, String location, String zone) {
 
         try {

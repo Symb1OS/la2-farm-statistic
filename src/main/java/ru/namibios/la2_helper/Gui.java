@@ -2,20 +2,25 @@ package ru.namibios.la2_helper;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class Gui extends JFrame {
+public class Gui {
 
     private JTextField profile;
-    private JTextField locationField;
-    private JTextField timeField;
 
-    private Runner runner;
+    JTextField locationField;
+    JTextField timeField;
 
-    public Gui() throws HeadlessException {
+    Runner runner;
+
+    public void init() {
+
+        JFrame frame = new JFrame();
 
         Font timesRoman = new Font("TimesRoman", Font.BOLD, 22);
 
-        Container contentPane = getContentPane();
+        Container contentPane = frame.getContentPane();
 
         contentPane.setLayout(new GridLayout(4,1));
 
@@ -41,18 +46,12 @@ public class Gui extends JFrame {
         contentPane.add(timeField);
 
         JButton startBtn = new JButton("start");
-        startBtn.addActionListener(e -> {
-            runner = new Runner(locationField, timeField);
-            new Thread(runner).start();
-        });
+        ActionListener start = new StartAction(this);
+        startBtn.addActionListener(start);
 
         JButton stopBtn = new JButton("stop");
-        stopBtn.addActionListener(e -> {
-            if (runner != null) {
-                runner.setInterrupt(true);
-                timeField.setText("5");
-            }
-        });
+        ActionListener stop = new StopAction(this);
+        stopBtn.addActionListener(stop);
 
         Container buttons = new Container();
         buttons.setLayout(new FlowLayout());
@@ -62,12 +61,12 @@ public class Gui extends JFrame {
         contentPane.add(startBtn);
         contentPane.add(stopBtn);
 
-        setBounds(new Rectangle(10,800,300,150));
+        frame.setBounds(new Rectangle(10,800,300,150));
 
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setAlwaysOnTop(true);
-        setResizable(false);
-        setVisible(true);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setAlwaysOnTop(true);
+        frame.setResizable(false);
+        frame.setVisible(true);
     }
 
 }
