@@ -5,15 +5,15 @@ import java.awt.event.ActionListener;
 
 public class StartAction implements ActionListener {
 
-    private Gui gui;
+    private Manager manager;
 
-    public StartAction(Gui gui) {
-        this.gui = gui;
+    public StartAction( Manager manager) {
+        this.manager = manager;
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        gui.runner = new Runner(gui.locationField, gui.timeField);
-        new Thread(gui.runner).start();
+        Service service = manager.getService();
+        service.startTimer();
     }
 }

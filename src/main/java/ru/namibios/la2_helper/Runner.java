@@ -5,7 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.concurrent.TimeUnit;
 
 @Data
@@ -17,6 +16,8 @@ public class Runner implements Runnable {
     private JTextField timeField;
     private String location;
 
+    private Manager manager;
+
     private long start = 0;
     private long dif = 0;
     private long timer = 0;
@@ -24,7 +25,8 @@ public class Runner implements Runnable {
     private boolean isRunning;
     private boolean isInterrupt;
 
-    public Runner(JTextField locationField, JTextField timeField) {
+    public Runner(Manager manager, JTextField timeField) {
+        this.manager = manager;
         this.timeField = timeField;
 
         this.time = Long.parseLong(timeField.getText()) * 1000 * 60;
@@ -33,20 +35,6 @@ public class Runner implements Runnable {
         this.isRunning = true;
         this.isInterrupt = false;
 
-        this.location = locationField.getText().isEmpty() ? "unknown" : locationField.getText();
-    }
-
-    private void screen(Rectangle zone, Rectangle sub) throws AWTException {
-        Screen screen = new Screen(zone, false);
-        screen.saveImage(Config.instance().getProfile().getProfileName(), time, location, "f");
-        if (sub != null) {
-            try {
-                screen.toZone(sub);
-                new Result(screen, time, location);
-            } catch (Exception e) {
-                logger.error("", e);
-            }
-        }
     }
 
     private boolean update() {
@@ -90,7 +78,7 @@ public class Runner implements Runnable {
             }
 
             if (!isInterrupt) {
-                screen(Config.instance().getFullScreen(), Config.instance().getZone());
+                manager.initResult();
             }
 
         } catch (Exception e) {

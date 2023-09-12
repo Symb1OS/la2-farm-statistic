@@ -45,10 +45,15 @@ public class Screen {
         }
     }
 
-    public Screen(Rectangle zone, boolean gray) throws AWTException {
-        Robot robot = new Robot();
-        screenShot = robot.createScreenCapture(zone);
-        if (gray) makeGray();
+    public Screen(Rectangle zone, boolean gray)  {
+        try {
+            Robot robot = new Robot();
+            screenShot = robot.createScreenCapture(zone);
+            if (gray) makeGray();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
     public Screen(Rectangle zone) throws AWTException {

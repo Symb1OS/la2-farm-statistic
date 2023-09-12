@@ -5,17 +5,19 @@ import java.awt.event.ActionListener;
 
 public class StopAction implements ActionListener {
 
-    private final Gui gui;
+    private final Manager manager;
 
-    public StopAction(Gui gui) {
-        this.gui = gui;
+    public StopAction(Manager manager) {
+        this.manager = manager;
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (gui.runner != null) {
-            gui.runner.setInterrupt(true);
-            gui.timeField.setText("5");
+        Service service = manager.getService();
+        Runner runner = service.getRunner();
+        if (runner != null) {
+            runner.setInterrupt(true);
+            manager.gui.timeField.setText("5");
         }
     }
 }

@@ -7,12 +7,15 @@ import java.awt.event.ActionListener;
 
 public class Gui {
 
+    private Manager manager;
+
     private JTextField profile;
 
-    JTextField locationField;
     JTextField timeField;
 
-    Runner runner;
+    public Gui(Manager manager) {
+        this.manager = manager;
+    }
 
     public void init() {
 
@@ -22,14 +25,12 @@ public class Gui {
 
         Container contentPane = frame.getContentPane();
 
-        contentPane.setLayout(new GridLayout(4,1));
+        contentPane.setLayout(new GridLayout(3,1));
 
         JLabel professionNameLabel = new JLabel("Profile: ");
         profile = new JTextField(Config.instance().getProfile().getProfileName());
+        profile.setHorizontalAlignment(SwingConstants.CENTER);
         profile.setEditable(false);
-
-        JLabel locationLabel = new JLabel("Location: ");
-        locationField = new JTextField();
 
         JLabel timeLabel = new JLabel("Timer: ");
         timeField = new JTextField("5");
@@ -39,18 +40,15 @@ public class Gui {
         contentPane.add(professionNameLabel);
         contentPane.add(profile);
 
-        contentPane.add(locationLabel);
-        contentPane.add(locationField);
-
         contentPane.add(timeLabel);
         contentPane.add(timeField);
 
         JButton startBtn = new JButton("start");
-        ActionListener start = new StartAction(this);
+        ActionListener start = new StartAction(manager);
         startBtn.addActionListener(start);
 
         JButton stopBtn = new JButton("stop");
-        ActionListener stop = new StopAction(this);
+        ActionListener stop = new StopAction(manager);
         stopBtn.addActionListener(stop);
 
         Container buttons = new Container();
