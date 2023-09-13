@@ -13,23 +13,23 @@ public class Runner implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(Runner.class);
 
     private Long time;
-    private JTextField timeField;
+    private JLabel timeField;
     private String location;
 
     private Manager manager;
 
     private long start = 0;
     private long dif = 0;
-    private long timer = 0;
+    private long timer;
 
     private boolean isRunning;
     private boolean isInterrupt;
 
-    public Runner(Manager manager, JTextField timeField) {
+    public Runner(Manager manager, JLabel timeField) {
         this.manager = manager;
         this.timeField = timeField;
 
-        this.time = Long.parseLong(timeField.getText()) * 1000 * 60;
+        this.time = Config.instance().getTimer() * 1000 * 60L;
         this.timer = time;
 
         this.isRunning = true;
@@ -84,6 +84,8 @@ public class Runner implements Runnable {
         } catch (Exception e) {
             logger.error("",e);
         }
+
+        isRunning = false;
 
         logger.info("stop runner");
     }

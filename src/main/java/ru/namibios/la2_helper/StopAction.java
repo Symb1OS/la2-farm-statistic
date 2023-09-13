@@ -13,11 +13,10 @@ public class StopAction implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Service service = manager.getService();
-        Runner runner = service.getRunner();
-        if (runner != null) {
-            runner.setInterrupt(true);
-            manager.gui.timeField.setText("5");
+
+        if (manager.getService().stopTimer()) {
+            manager.gui.timeField.setText(String.valueOf(Config.instance().getTimer()));
         }
+
     }
 }

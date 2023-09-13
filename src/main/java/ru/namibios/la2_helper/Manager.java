@@ -9,7 +9,7 @@ public class Manager {
 
     Result result;
 
-    private Service service;
+    private final Service service;
 
     public Manager() {
         this.gui = new Gui(this);
@@ -22,8 +22,7 @@ public class Manager {
     }
 
     public void initResult() {
-        Screen screen = new Screen(Config.instance().getFullScreen(), false);
-        screen.toZone(Config.instance().getZone());
+        Screen screen = service.makeScreen();
         result.initResult(screen);
     }
 

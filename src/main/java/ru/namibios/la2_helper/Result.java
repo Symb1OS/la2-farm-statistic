@@ -19,7 +19,6 @@ public class Result {
         this.manager = manager;
     }
 
-
     public void initResult(Screen screen) {
 
         JFrame frame = new JFrame();
@@ -46,14 +45,10 @@ public class Result {
         container.add(lCoin);
 
         JButton button = new JButton("Сохранить");
-        button.addActionListener(e -> {
-            String location = locationField.getText();
-            String adenaValue = adena.getText().trim().isEmpty() ? "0" : adena.getText().trim();
-            String expValue = exp.getText().trim().isEmpty() ? "0" : exp.getText().trim();
-            String lCoinValue = lCoin.getText().trim().isEmpty() ? "0" : lCoin.getText().trim();
-            manager.getService().saveLoot(screen, location,expValue, adenaValue, lCoinValue);
-            frame.dispose();
-        });
+
+        SaveAction saveAction = new SaveAction(manager, frame, screen);
+
+        button.addActionListener(saveAction);
 
         contentPane.add(container, BorderLayout.NORTH);
         contentPane.add(label, BorderLayout.CENTER);

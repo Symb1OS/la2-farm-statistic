@@ -21,6 +21,8 @@ public class Config {
 
     private Profile profile;
 
+    private Long timer;
+
     private Integer fullScreenX;
     private Integer fullScreenY;
 
@@ -57,7 +59,6 @@ public class Config {
             List<String> configFile = Files.readAllLines(Paths.get(System.getProperty("configFile")));
             configFile.addAll(Files.readAllLines(Paths.get(profile.getProfileName())));
 
-
             for (String line : configFile) {
                 if (line.isEmpty() || line.startsWith("#")) {
                     continue;
@@ -66,6 +67,9 @@ public class Config {
                 String[] split = line.split(":");
                 System.setProperty(split[0], split[1].trim());
             }
+
+            timer = Long.valueOf(System.getProperty("timer", "5"));
+            logger.info("timer: {} minutes", timer );
 
             Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
             int width = (int) screenSize.getWidth();

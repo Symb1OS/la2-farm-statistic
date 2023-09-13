@@ -1,0 +1,17 @@
+package ru.namibios.la2_helper.utils;
+
+public final class StringUtils {
+
+    private StringUtils() {}
+
+    public static String replaceSpace(String str) {
+        return str.replaceAll(" ", "_");
+    }
+
+    public static String defIfEmpty(String value, String def) {
+        if (value.trim().isEmpty()) {
+            return def;
+        }
+        return value;
+    }
+}

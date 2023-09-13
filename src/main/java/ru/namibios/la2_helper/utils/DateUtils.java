@@ -1,4 +1,4 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.utils;
 
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;

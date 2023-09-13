@@ -11,7 +11,7 @@ public class Gui {
 
     private JTextField profile;
 
-    JTextField timeField;
+    JLabel timeField;
 
     public Gui(Manager manager) {
         this.manager = manager;
@@ -33,7 +33,7 @@ public class Gui {
         profile.setEditable(false);
 
         JLabel timeLabel = new JLabel("Timer: ");
-        timeField = new JTextField("5");
+        timeField = new JLabel(String.valueOf(Config.instance().getTimer()));
         timeField.setFont(timesRoman);
         timeField.setHorizontalAlignment(SwingConstants.CENTER);
 
