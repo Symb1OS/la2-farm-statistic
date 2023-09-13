@@ -1,4 +1,7 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.gui;
+
+import ru.namibios.la2_helper.Config;
+import ru.namibios.la2_helper.Manager;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -15,7 +18,7 @@ public class StopAction implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (manager.getService().stopTimer()) {
-            manager.gui.timeField.setText(String.valueOf(Config.instance().getTimer()));
+            manager.getGui().timeField.setText(String.valueOf(Config.instance().getTimer()));
         }
 
     }

@@ -1,9 +1,8 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.namibios.la2_helper.utils.DateUtils;
-import ru.namibios.la2_helper.utils.StringUtils;
+import ru.namibios.la2_helper.Config;
 
 import javax.imageio.ImageIO;
 import java.awt.*;

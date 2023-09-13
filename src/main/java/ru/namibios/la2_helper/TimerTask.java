@@ -8,9 +8,9 @@ import javax.swing.*;
 import java.util.concurrent.TimeUnit;
 
 @Data
-public class Runner implements Runnable {
+public class TimerTask implements Runnable {
 
-    private static final Logger logger = LoggerFactory.getLogger(Runner.class);
+    private static final Logger logger = LoggerFactory.getLogger(TimerTask.class);
 
     private Long time;
     private JLabel timeField;
@@ -25,7 +25,7 @@ public class Runner implements Runnable {
     private boolean isRunning;
     private boolean isInterrupt;
 
-    public Runner(Manager manager, JLabel timeField) {
+    public TimerTask(Manager manager, JLabel timeField) {
         this.manager = manager;
         this.timeField = timeField;
 

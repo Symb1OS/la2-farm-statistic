@@ -1,4 +1,7 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.gui;
+
+import ru.namibios.la2_helper.Manager;
+import ru.namibios.la2_helper.Service;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

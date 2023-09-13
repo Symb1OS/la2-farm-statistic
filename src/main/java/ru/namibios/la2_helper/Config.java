@@ -38,7 +38,7 @@ public class Config {
 
     @Data
     @ToString
-    class Profile {
+    public static class Profile {
         private String profileName;
         private String profession;
         private Integer lvl;

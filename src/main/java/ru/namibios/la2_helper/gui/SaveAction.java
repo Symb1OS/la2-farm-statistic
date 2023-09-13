@@ -1,5 +1,7 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.gui;
 
+import ru.namibios.la2_helper.Manager;
+import ru.namibios.la2_helper.objects.Screen;
 import ru.namibios.la2_helper.utils.StringUtils;
 
 import javax.swing.*;
@@ -22,10 +24,10 @@ public class SaveAction implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         Result result = manager.getResult();
 
-        String location = result.locationField.getText();
-        String adenaValue = StringUtils.defIfEmpty(result.adena.getText(), "0");
-        String expValue = StringUtils.defIfEmpty(result.exp.getText(), "0");
-        String lCoinValue = StringUtils.defIfEmpty(result.lCoin.getText().trim(), "0");
+        String location = result.getLocationField().getText();
+        String adenaValue = StringUtils.defIfEmpty(result.getAdena().getText(), "0");
+        String expValue = StringUtils.defIfEmpty(result.getExp().getText(), "0");
+        String lCoinValue = StringUtils.defIfEmpty(result.getLCoin().getText().trim(), "0");
 
         manager.getService().saveLoot(screen, location,expValue, adenaValue, lCoinValue);
 

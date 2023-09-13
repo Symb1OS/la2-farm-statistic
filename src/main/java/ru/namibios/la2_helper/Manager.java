@@ -1,13 +1,16 @@
 package ru.namibios.la2_helper;
 
 import lombok.Getter;
+import ru.namibios.la2_helper.gui.Gui;
+import ru.namibios.la2_helper.gui.Result;
+import ru.namibios.la2_helper.objects.Screen;
 
 @Getter
 public class Manager {
 
-    Gui gui;
+    public Gui gui;
 
-    Result result;
+    public Result result;
 
     private final Service service;
 

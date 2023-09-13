@@ -24,7 +24,5 @@ public class Application {
         Manager manager = new Manager();
         manager.initGui();
 
-        logger.info("stop application");
-
     }
 }

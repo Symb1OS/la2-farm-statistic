@@ -1,17 +1,21 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.gui;
+
+import lombok.Getter;
+import ru.namibios.la2_helper.Config;
+import ru.namibios.la2_helper.Manager;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@Getter
 public class Gui {
 
     private Manager manager;
 
     private JTextField profile;
 
-    JLabel timeField;
+    public JLabel timeField;
 
     public Gui(Manager manager) {
         this.manager = manager;

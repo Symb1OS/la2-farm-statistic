@@ -1,8 +1,13 @@
-package ru.namibios.la2_helper;
+package ru.namibios.la2_helper.gui;
+
+import lombok.Getter;
+import ru.namibios.la2_helper.Manager;
+import ru.namibios.la2_helper.objects.Screen;
 
 import javax.swing.*;
 import java.awt.*;
 
+@Getter
 public class Result {
 
     private final Manager manager;

@@ -3,12 +3,9 @@ package ru.namibios.la2_helper;
 import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.namibios.la2_helper.objects.Screen;
 import ru.namibios.la2_helper.utils.DateUtils;
 import ru.namibios.la2_helper.utils.StringUtils;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadPoolExecutor;
 
 @Getter
 public class Service {
@@ -17,26 +14,26 @@ public class Service {
 
     private final Manager manager;
 
-    private Runner runner;
+    private TimerTask timerTask;
 
     public Service(Manager manager) {
         this.manager = manager;
     }
 
     public void startTimer() {
-        if (runner != null && runner.isRunning()) {
+        if (timerTask != null && timerTask.isRunning()) {
             logger.info("timer is already running");
             return;
         }
 
-        runner = new Runner(manager, manager.gui.timeField);
-        new Thread(runner).start();
+        timerTask = new TimerTask(manager, manager.getGui().timeField);
+        new Thread(timerTask).start();
     }
 
     public boolean stopTimer() {
-        if (runner != null) {
-            runner.setInterrupt(true);
-            runner.setRunning(false);
+        if (timerTask != null) {
+            timerTask.setInterrupt(true);
+            timerTask.setRunning(false);
         }
 
         return true;
