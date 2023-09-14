@@ -3,9 +3,13 @@ package ru.namibios.la2_helper;
 import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.namibios.la2_helper.dto.FarmSession;
 import ru.namibios.la2_helper.objects.Screen;
 import ru.namibios.la2_helper.utils.DateUtils;
+import ru.namibios.la2_helper.utils.JsonUtils;
 import ru.namibios.la2_helper.utils.StringUtils;
+
+import java.io.IOException;
 
 @Getter
 public class Service {
@@ -49,7 +53,7 @@ public class Service {
         }
     }
 
-    public void saveLoot(Screen screen, String location, String expValue, String adenaValue, String lCoinValue) {
+    public void saveLoot(Screen screen, String location, Long expValue, Long adenaValue, Long lCoinValue) {
         try {
 
             String format = "adena_%s__exp_%s__lcoin_%s__%s__%s__%s.jpg";
@@ -59,6 +63,17 @@ public class Service {
 
         } catch (Exception e) {
             logger.error("", e);
+        }
+    }
+
+    public void saveSession(FarmSession farmSession) {
+        try {
+
+            String profileName = farmSession.getProfile().getProfileName();
+            JsonUtils.toFile(String.format("farm_%s_%s", profileName, DateUtils.getYYYY_MM_DD_HH_MM_SS()), farmSession);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 

@@ -1,6 +1,9 @@
 package ru.namibios.la2_helper.gui;
 
+import ru.namibios.la2_helper.Config;
 import ru.namibios.la2_helper.Manager;
+import ru.namibios.la2_helper.dto.FarmSession;
+import ru.namibios.la2_helper.dto.Loot;
 import ru.namibios.la2_helper.objects.Screen;
 import ru.namibios.la2_helper.utils.StringUtils;
 
@@ -25,11 +28,12 @@ public class SaveAction implements ActionListener {
         Result result = manager.getResult();
 
         String location = result.getLocationField().getText();
-        String adenaValue = StringUtils.defIfEmpty(result.getAdena().getText(), "0");
-        String expValue = StringUtils.defIfEmpty(result.getExp().getText(), "0");
-        String lCoinValue = StringUtils.defIfEmpty(result.getLCoin().getText().trim(), "0");
+        Long adenaValue = StringUtils.defLongIfEmpty(result.getAdena().getText(), "0");
+        Long expValue = StringUtils.defLongIfEmpty(result.getExp().getText(), "0");
+        Long lCoinValue = StringUtils.defLongIfEmpty(result.getLCoin().getText().trim(), "0");
 
         manager.getService().saveLoot(screen, location,expValue, adenaValue, lCoinValue);
+        manager.getService().saveSession(new FarmSession(Config.instance().getProfile(), new Loot(location, expValue, adenaValue, lCoinValue)));
 
         frame.dispose();
     }

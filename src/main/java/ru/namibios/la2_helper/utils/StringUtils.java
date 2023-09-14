@@ -8,6 +8,13 @@ public final class StringUtils {
         return str.replaceAll(" ", "_");
     }
 
+    public static Long defLongIfEmpty(String value, String def) {
+        if (value.trim().isEmpty()) {
+            return Long.parseLong(def);
+        }
+        return Long.parseLong(value);
+    }
+
     public static String defIfEmpty(String value, String def) {
         if (value.trim().isEmpty()) {
             return def;

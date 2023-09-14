@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.ToString;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.namibios.la2_helper.dto.Profile;
 
 import java.awt.*;
 import java.nio.file.Files;
@@ -35,18 +36,6 @@ public class Config {
 
     private Rectangle fullScreen;
     private Rectangle zone;
-
-    @Data
-    @ToString
-    public static class Profile {
-        private String profileName;
-        private String profession;
-        private Integer lvl;
-        private Integer pAtk;
-        private Integer mAtk;
-        private Integer pDef;
-        private Integer mDef;
-    }
 
     public Config() {
 

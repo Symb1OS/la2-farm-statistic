@@ -20,7 +20,7 @@ public class Profile {
         JFrame frame = new JFrame();
 
         Container contentPane = frame.getContentPane();
-        contentPane.setLayout(new GridLayout(6,2));
+        contentPane.setLayout(new GridLayout(8,2));
 
         JComboBox cbMode = new JComboBox();
         try {
@@ -29,8 +29,14 @@ public class Profile {
             e.printStackTrace();
         }
 
+        contentPane.add(new JLabel("Profile name:"));
+        contentPane.add(new JTextField());
+
         contentPane.add(new JLabel("Profession:"));
         contentPane.add(cbMode);
+
+        contentPane.add(new JLabel("Lvl:"));
+        contentPane.add(new JTextField());
 
         contentPane.add(new JLabel("P.Atk:"));
         contentPane.add(new JTextField());

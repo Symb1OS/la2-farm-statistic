@@ -10,12 +10,13 @@ public class JsonUtils {
 
     private static final ObjectMapper mapper = new ObjectMapper();
 
-    public static void toFile(Object o) throws IOException {
-        mapper.writeValue(new File("test.json"), o);
+    public static void toFile(String file, Object o) throws IOException {
+        mapper.writeValue(new File(file), o);
     }
 
     public Object read(String file, Class clazz) throws JsonProcessingException {
         return mapper.readValue(file, clazz);
     }
+
 
 }

@@ -1,0 +1,19 @@
+package ru.namibios.la2_helper.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Data;
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class FarmSession {
+
+    private Profile profile;
+
+    private Loot loot;
+
+    public FarmSession(Profile profile, Loot loot) {
+        this.profile = profile;
+        this.loot = loot;
+    }
+
+}
