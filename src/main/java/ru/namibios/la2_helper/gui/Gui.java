@@ -13,7 +13,7 @@ public class Gui {
 
     private Manager manager;
 
-    private JTextField profile;
+    private JLabel profile;
 
     public JLabel timeField;
 
@@ -32,9 +32,8 @@ public class Gui {
         contentPane.setLayout(new GridLayout(3,1));
 
         JLabel professionNameLabel = new JLabel("Profile: ");
-        profile = new JTextField(Config.instance().getProfile().getProfileName());
+        profile = new JLabel(Config.instance().getProfile().getProfileName());
         profile.setHorizontalAlignment(SwingConstants.CENTER);
-        profile.setEditable(false);
 
         JLabel timeLabel = new JLabel("Timer: ");
         timeField = new JLabel(String.valueOf(Config.instance().getTimer()));
@@ -46,6 +45,19 @@ public class Gui {
 
         contentPane.add(timeLabel);
         contentPane.add(timeField);
+
+        JMenuBar menuBar = new JMenuBar();
+
+        JMenu preference = new JMenu("Preference");
+
+        JMenuItem profile = new JMenuItem("Create new profile");
+        profile.addActionListener(e -> {
+            manager.initProfile();
+        });
+
+        preference.add(profile);
+        menuBar.add(preference);
+        frame.setJMenuBar(menuBar);
 
         JButton startBtn = new JButton("start");
         ActionListener start = new StartAction(manager);

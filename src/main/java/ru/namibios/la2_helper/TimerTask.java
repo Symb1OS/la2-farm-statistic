@@ -30,6 +30,8 @@ public class TimerTask implements Runnable {
         this.timeField = timeField;
 
         this.time = Config.instance().getTimer() * 1000 * 60L;
+        this.time = 2000L;
+
         this.timer = time;
 
         this.isRunning = true;

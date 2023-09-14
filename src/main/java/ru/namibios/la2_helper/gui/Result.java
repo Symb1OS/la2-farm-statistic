@@ -59,7 +59,7 @@ public class Result {
         contentPane.add(label, BorderLayout.CENTER);
         contentPane.add(button, BorderLayout.SOUTH);
 
-        frame.setBounds(new Rectangle(0,0,1000,690));
+        frame.setBounds(new Rectangle(0,0,screen.getScreenShot().getWidth(),screen.getScreenShot().getHeight()));
 
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setAlwaysOnTop(true);
