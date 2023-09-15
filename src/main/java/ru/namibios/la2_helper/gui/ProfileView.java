@@ -57,6 +57,7 @@ public class ProfileView {
         contentPane.add(mDefF);
 
         JButton delete = new JButton("Delete");
+        delete.setEnabled(profile != null);
         delete.addActionListener(new DeleteProfileAction(manager, frame, profile));
         contentPane.add(delete);
 
