@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 
 @Getter
-public class Result {
+public class ResultView {
 
     private final Manager manager;
 
@@ -20,7 +20,7 @@ public class Result {
 
     JTextField lCoin = new JTextField();
 
-    public Result(Manager manager) {
+    public ResultView(Manager manager) {
         this.manager = manager;
     }
 

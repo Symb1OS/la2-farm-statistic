@@ -1,41 +1,75 @@
 package ru.namibios.la2_helper;
 
 import lombok.Getter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import ru.namibios.la2_helper.dto.Profile;
 import ru.namibios.la2_helper.gui.Gui;
-import ru.namibios.la2_helper.gui.Profile;
-import ru.namibios.la2_helper.gui.Result;
+import ru.namibios.la2_helper.gui.ProfileView;
+import ru.namibios.la2_helper.gui.ResultView;
 import ru.namibios.la2_helper.objects.Screen;
+
+import java.io.IOException;
 
 @Getter
 public class Manager {
 
+    private static final Logger logger = LoggerFactory.getLogger(Manager.class);
+
     public Gui gui;
 
-    public Result result;
+    public ResultView resultView;
 
-    public final Profile profile;
+    public final ProfileView profileView;
 
-    private final Service service;
+    private final TaskService taskService;
+
+    private final ProfileService profileService;
+
+    private final ScreenService screenService;
+
+    private final ExportService exportService;
 
     public Manager() {
         this.gui = new Gui(this);
-        this.result = new Result(this);
-        this.profile = new Profile(this);
-        this.service = new Service(this);
+        this.resultView = new ResultView(this);
+        this.profileView = new ProfileView(this);
 
+        this.taskService = new TaskService(this);
+        this.profileService = new ProfileService();
+        this.screenService = new ScreenService();
+        this.exportService = new ExportService();
     }
 
     public void initGui() {
         gui.init();
     }
 
+    public void updateGui() {
+        gui.update();
+    }
+
     public void initResult() {
-        Screen screen = service.makeScreen();
-        result.initResult(screen);
+        Screen screen = screenService.makeScreen();
+        resultView.initResult(screen);
     }
 
     public void initProfile() {
-        profile.init();
+        profileView.init(null);
     }
 
+    public void editProfile(Profile profile) {
+        profileView.init(profile);
+    }
+
+    public void updateProfile(String selectedItem) {
+        logger.info("load profile: {}", selectedItem);
+        Profile profile;
+        try {
+            profile = profileService.loadProfile(selectedItem);
+            Config.instance().setProfile(profile);
+        } catch (IOException io) {
+            logger.error("", io);
+        }
+    }
 }

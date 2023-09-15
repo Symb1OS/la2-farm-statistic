@@ -2,7 +2,6 @@ package ru.namibios.la2_helper;
 
 
 import lombok.Data;
-import lombok.ToString;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.dto.Profile;
@@ -37,16 +36,16 @@ public class Config {
     private Rectangle fullScreen;
     private Rectangle zone;
 
+    private ProfileService profileService = new ProfileService();
+
     public Config() {
 
         try {
 
-            profile = new Profile();
-
-            profile.setProfileName(System.getProperty("profile"));
+            profile = profileService.loadActiveProfile();
+            logger.info(profile.toString());
 
             List<String> configFile = Files.readAllLines(Paths.get(System.getProperty("configFile")));
-            configFile.addAll(Files.readAllLines(Paths.get(profile.getProfileName())));
 
             for (String line : configFile) {
                 if (line.isEmpty() || line.startsWith("#")) {
@@ -82,14 +81,6 @@ public class Config {
             zoneH = Integer.valueOf(System.getProperty("zone_h"));
             logger.info("zone_h: {}", zoneH);
 
-            profile.setProfession(System.getProperty("class", "unknown"));
-            profile.setLvl(Integer.valueOf(System.getProperty("lvl", "0")));
-            profile.setPAtk(Integer.valueOf(System.getProperty("p_atk", "0")));
-            profile.setMAtk(Integer.valueOf(System.getProperty("m_atk", "0")));
-            profile.setPDef(Integer.valueOf(System.getProperty("p_def", "0")));
-            profile.setMDef(Integer.valueOf(System.getProperty("m_def", "0")));
-
-            logger.info(profile.toString());
 
             fullScreen = new Rectangle(0, 0, fullScreenX, fullScreenY);
 

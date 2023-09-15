@@ -25,15 +25,15 @@ public class SaveAction implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Result result = manager.getResult();
+        ResultView resultView = manager.getResultView();
 
-        String location = result.getLocationField().getText();
-        Long adenaValue = StringUtils.defLongIfEmpty(result.getAdena().getText(), "0");
-        Long expValue = StringUtils.defLongIfEmpty(result.getExp().getText(), "0");
-        Long lCoinValue = StringUtils.defLongIfEmpty(result.getLCoin().getText().trim(), "0");
+        String location = resultView.getLocationField().getText();
+        Long adenaValue = StringUtils.defLongIfEmpty(resultView.getAdena().getText(), "0");
+        Long expValue = StringUtils.defLongIfEmpty(resultView.getExp().getText(), "0");
+        Long lCoinValue = StringUtils.defLongIfEmpty(resultView.getLCoin().getText().trim(), "0");
 
-        manager.getService().saveLoot(screen, location,expValue, adenaValue, lCoinValue);
-        manager.getService().saveSession(new FarmSession(Config.instance().getProfile(), new Loot(location, expValue, adenaValue, lCoinValue)));
+        manager.getExportService().saveLoot(screen, location,expValue, adenaValue, lCoinValue);
+        manager.getExportService().saveSession(new FarmSession(Config.instance().getProfile(), new Loot(location, expValue, adenaValue, lCoinValue)));
 
         frame.dispose();
     }

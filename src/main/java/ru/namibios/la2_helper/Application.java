@@ -11,15 +11,13 @@ public class Application {
 
         logger.info("start application");
 
-        if (args.length != 2) {
+        if (args.length != 1) {
             throw new RuntimeException("config file is expected on args");
         }
 
         String configFile = args[0];
-        String profileName = args[1];
 
         System.setProperty("configFile", configFile);
-        System.setProperty("profile", profileName);
 
         Manager manager = new Manager();
         manager.initGui();

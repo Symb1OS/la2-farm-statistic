@@ -1,6 +1,5 @@
 package ru.namibios.la2_helper.utils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -14,9 +13,8 @@ public class JsonUtils {
         mapper.writeValue(new File(file), o);
     }
 
-    public Object read(String file, Class clazz) throws JsonProcessingException {
-        return mapper.readValue(file, clazz);
+    public static Object read(String file, Class<?> clazz) throws IOException {
+        return mapper.readValue(new File(file), clazz);
     }
-
 
 }

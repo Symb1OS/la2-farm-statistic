@@ -1,24 +1,39 @@
 package ru.namibios.la2_helper.gui;
 
 import lombok.Getter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.Config;
+import ru.namibios.la2_helper.ExportService;
 import ru.namibios.la2_helper.Manager;
+import ru.namibios.la2_helper.dto.Profile;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 @Getter
 public class Gui {
 
-    private Manager manager;
+    private static final Logger logger = LoggerFactory.getLogger(Gui.class);
+
+    private final Manager manager;
 
     private JLabel profile;
+    private JComboBox<String> profileCb;
 
     public JLabel timeField;
 
     public Gui(Manager manager) {
         this.manager = manager;
+    }
+
+    public void update(){
+        profileCb.removeAllItems();
+
+        manager.getProfileService().loadProfiles()
+                .forEach(profileCb::addItem);
     }
 
     public void init() {
@@ -31,7 +46,16 @@ public class Gui {
 
         contentPane.setLayout(new GridLayout(3,1));
 
+        profileCb = new JComboBox<>();
+        profileCb.addActionListener(e -> {
+            String item = (String) profileCb.getSelectedItem();
+            if (item != null) {
+                manager.updateProfile(item + ".profile");
+            }
+        });
+
         JLabel professionNameLabel = new JLabel("Profile: ");
+
         profile = new JLabel(Config.instance().getProfile().getProfileName());
         profile.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -41,7 +65,7 @@ public class Gui {
         timeField.setHorizontalAlignment(SwingConstants.CENTER);
 
         contentPane.add(professionNameLabel);
-        contentPane.add(profile);
+        contentPane.add(profileCb);
 
         contentPane.add(timeLabel);
         contentPane.add(timeField);
@@ -50,12 +74,20 @@ public class Gui {
 
         JMenu preference = new JMenu("Preference");
 
-        JMenuItem profile = new JMenuItem("Create new profile");
-        profile.addActionListener(e -> {
+        JMenuItem editProfile = new JMenuItem("Edit profile");
+        editProfile.addActionListener(e -> {
+            logger.info("Edit current profile");
+            manager.editProfile(Config.instance().getProfile());
+        });
+
+        JMenuItem createProfile = new JMenuItem("Create new profile");
+        createProfile.addActionListener(e -> {
+            logger.info("Create new profile");
             manager.initProfile();
         });
 
-        preference.add(profile);
+        preference.add(createProfile);
+        preference.add(editProfile);
         menuBar.add(preference);
         frame.setJMenuBar(menuBar);
 
@@ -74,6 +106,8 @@ public class Gui {
 
         contentPane.add(startBtn);
         contentPane.add(stopBtn);
+
+        update();
 
         frame.setBounds(new Rectangle(10,800,300,150));
 
