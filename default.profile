@@ -1,0 +1,1 @@
+{"profession":null,"lvl":1,"patk":1,"mdef":1,"matk":1,"pdef":1}

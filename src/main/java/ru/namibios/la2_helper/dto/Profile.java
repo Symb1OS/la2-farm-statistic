@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import ru.namibios.la2_helper.objects.PropertyFile;
 
 @Data
 @AllArgsConstructor
@@ -13,7 +14,7 @@ import lombok.ToString;
 public class Profile {
 
     @JsonIgnore
-    private String profileName;
+    private PropertyFile profileName;
 
     private String profession;
     private Integer lvl;

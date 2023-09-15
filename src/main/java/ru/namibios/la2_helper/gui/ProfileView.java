@@ -30,7 +30,7 @@ public class ProfileView {
         manager.getProfileService().loadClasses().stream().sorted().forEach(cbMode::addItem);
 
         contentPane.add(new JLabel("Profile name:"));
-        JTextField profileNameF = new JTextField(profile != null ? profile.getProfileName() : "");
+        JTextField profileNameF = new JTextField(profile != null ? profile.getProfileName().getName() : "");
         contentPane.add(profileNameF);
 
         contentPane.add(new JLabel("Profession:"));
@@ -56,7 +56,10 @@ public class ProfileView {
         JTextField mDefF = new JTextField(String.valueOf(profile != null ? profile.getMDef() :DEF_M_DEF));
         contentPane.add(mDefF);
 
-        contentPane.add(new JLabel());
+        JButton delete = new JButton("Delete");
+        delete.addActionListener(new DeleteProfileAction(manager, frame, profile));
+        contentPane.add(delete);
+
         JButton save = new JButton("Save");
         save.addActionListener(new ProfileAction(frame, manager, profileNameF, lvlF, pAtkF, pDefF, mAtkF, mDefF, cbMode));
 

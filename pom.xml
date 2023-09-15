@@ -72,8 +72,10 @@
                                 <resource>
                                     <directory>./</directory>
                                     <includes>
+                                        <include>active-profile</include>
+                                        <include>default.profile</include>
                                         <include>config</include>
-                                        <include>default</include>
+                                        <include>classes</include>
                                         <include>run.bat</include>
                                     </includes>
                                 </resource>

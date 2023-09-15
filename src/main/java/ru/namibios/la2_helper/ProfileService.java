@@ -3,6 +3,7 @@ package ru.namibios.la2_helper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.dto.Profile;
+import ru.namibios.la2_helper.objects.PropertyFile;
 import ru.namibios.la2_helper.utils.JsonUtils;
 
 import java.io.File;
@@ -27,18 +28,22 @@ public class ProfileService {
 
     public Profile loadProfile(String name) throws IOException {
         Profile profile = (Profile) JsonUtils.read(name, Profile.class);
-        profile.setProfileName(name);
+        profile.setProfileName(PropertyFile.profileFile(name));
 
         return profile;
-
     }
 
     public Profile loadActiveProfile() throws IOException {
         String activeProfile = Files.readAllLines(Paths.get(NAME_ACTIVE_PROFILE))
                 .stream().findFirst().orElse(DEFAULT_PROFILE_NAME);
 
+        if (Files.notExists(Paths.get(activeProfile))) {
+            activeProfile = DEFAULT_PROFILE_NAME;
+        }
+
         Profile profile = (Profile) JsonUtils.read(activeProfile, Profile.class);
-        profile.setProfileName(activeProfile);
+
+        profile.setProfileName(PropertyFile.profileFile(activeProfile));
 
         return profile;
 
@@ -46,7 +51,7 @@ public class ProfileService {
 
     public void saveProfile(Profile profile) {
         try {
-            String profileFormat = String.format(PROFILE_FORMAT, profile.getProfileName());
+            String profileFormat = String.format(PROFILE_FORMAT, profile.getProfileName().getName());
             Files.writeString(Paths.get(NAME_ACTIVE_PROFILE), profileFormat);
             JsonUtils.toFile(profileFormat, profile);
         } catch (Exception e) {
@@ -69,5 +74,13 @@ public class ProfileService {
             logger.error("", e);
         }
         return null;
+    }
+
+    public void removeProfile(Profile profile) {
+        try {
+            Files.deleteIfExists(Paths.get(profile.getProfileName().getFullname()));
+        } catch (IOException e) {
+            logger.error("", e);
+        }
     }
 }

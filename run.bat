@@ -1,1 +1,1 @@
-java -classpath la2-helper.jar;libs\* ru.namibios.la2_helper.Application config default
+java -classpath la2-helper.jar;libs\* ru.namibios.la2_helper.Application config

@@ -2,6 +2,7 @@ package ru.namibios.la2_helper.gui;
 
 import ru.namibios.la2_helper.Manager;
 import ru.namibios.la2_helper.dto.Profile;
+import ru.namibios.la2_helper.objects.PropertyFile;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -36,10 +37,11 @@ public class ProfileAction implements ActionListener {
         String profileName = profileNameF.getText();
         if (profileName.isEmpty()) {
             System.out.println("Введите имя профиля");
+            return;
         }
 
         Profile profile = new Profile();
-        profile.setProfileName(profileName);
+        profile.setProfileName(PropertyFile.profileFile(profileName));
         profile.setProfession((String) cbMode.getSelectedItem());
         profile.setLvl(Integer.valueOf(lvlF.getText()));
         profile.setPAtk(Integer.valueOf(pAtkF.getText()));

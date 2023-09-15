@@ -7,6 +7,7 @@ import ru.namibios.la2_helper.dto.Profile;
 import ru.namibios.la2_helper.gui.Gui;
 import ru.namibios.la2_helper.gui.ProfileView;
 import ru.namibios.la2_helper.gui.ResultView;
+import ru.namibios.la2_helper.objects.PropertyFile;
 import ru.namibios.la2_helper.objects.Screen;
 
 import java.io.IOException;
@@ -62,11 +63,11 @@ public class Manager {
         profileView.init(profile);
     }
 
-    public void updateProfile(String selectedItem) {
-        logger.info("load profile: {}", selectedItem);
+    public void updateProfile(PropertyFile selectedItem) {
+        logger.info("Load profile: {}", selectedItem.getFullname());
         Profile profile;
         try {
-            profile = profileService.loadProfile(selectedItem);
+            profile = profileService.loadProfile(selectedItem.getFullname());
             Config.instance().setProfile(profile);
         } catch (IOException io) {
             logger.error("", io);
