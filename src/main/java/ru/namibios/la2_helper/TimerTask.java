@@ -3,9 +3,9 @@ package ru.namibios.la2_helper;
 import lombok.Data;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.namibios.la2_helper.utils.DateUtils;
 
 import javax.swing.*;
-import java.util.concurrent.TimeUnit;
 
 @Data
 public class TimerTask implements Runnable {
@@ -58,10 +58,7 @@ public class TimerTask implements Runnable {
     }
 
     private void render() {
-        long minutes = TimeUnit.MILLISECONDS.toMinutes(timer);
-        long seconds = TimeUnit.MILLISECONDS.toSeconds( timer  % 60000);
-
-        timeField.setText(String.format("%s:%s", minutes, seconds));
+        timeField.setText(DateUtils.time(timer));
     }
 
     @Override

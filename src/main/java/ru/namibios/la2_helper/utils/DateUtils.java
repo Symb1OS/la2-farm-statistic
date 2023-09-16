@@ -1,12 +1,15 @@
 package ru.namibios.la2_helper.utils;
 
 import java.sql.Timestamp;
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public final class DateUtils {
 
     private DateUtils(){}
+
+    private static final DateFormat TIMER_FORMAT = new SimpleDateFormat("mm:ss");
 
     public static String getYYYY_MM_DD_HH_MM_SS() {
         SimpleDateFormat format = new SimpleDateFormat("yyyyMMdd_HHmmss");
@@ -29,6 +32,10 @@ public final class DateUtils {
 
     public static Timestamp nowTimestamp(){
         return new Timestamp(System.currentTimeMillis());
+    }
+
+    public static String time(Long timer) {
+        return TIMER_FORMAT.format(new Date(timer));
     }
 
 }

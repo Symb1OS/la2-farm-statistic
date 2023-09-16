@@ -14,7 +14,7 @@ public class DeleteProfileAction implements ActionListener {
     private static final Logger logger = LoggerFactory.getLogger(DeleteProfileAction.class);
 
     private final Manager manager;
-    private JFrame frame;
+    private final JFrame frame;
     private final Profile profile;
 
     public DeleteProfileAction(Manager manager, JFrame frame, Profile profile) {
