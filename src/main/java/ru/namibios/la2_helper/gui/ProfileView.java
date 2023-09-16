@@ -30,7 +30,7 @@ public class ProfileView {
         manager.getProfileService().loadClasses().stream().sorted().forEach(cbMode::addItem);
 
         contentPane.add(new JLabel("Profile name:"));
-        JTextField profileNameF = new JTextField(profile != null ? profile.getProfileName().getName() : "");
+        JTextField profileNameF = new JTextField(profile != null ? profile.getPropertyFile().getName() : "");
         contentPane.add(profileNameF);
 
         contentPane.add(new JLabel("Profession:"));

@@ -28,7 +28,7 @@ public class ProfileService {
 
     public Profile loadProfile(String name) throws IOException {
         Profile profile = (Profile) JsonUtils.read(name, Profile.class);
-        profile.setProfileName(PropertyFile.profileFile(name));
+        profile.setPropertyFile(PropertyFile.profileFile(name));
 
         return profile;
     }
@@ -43,7 +43,7 @@ public class ProfileService {
 
         Profile profile = (Profile) JsonUtils.read(activeProfile, Profile.class);
 
-        profile.setProfileName(PropertyFile.profileFile(activeProfile));
+        profile.setPropertyFile(PropertyFile.profileFile(activeProfile));
 
         return profile;
 
@@ -51,7 +51,7 @@ public class ProfileService {
 
     public void saveProfile(Profile profile) {
         try {
-            String profileFormat = String.format(PROFILE_FORMAT, profile.getProfileName().getName());
+            String profileFormat = String.format(PROFILE_FORMAT, profile.getPropertyFile().getName());
             Files.writeString(Paths.get(NAME_ACTIVE_PROFILE), profileFormat);
             JsonUtils.toFile(profileFormat, profile);
         } catch (Exception e) {
@@ -78,7 +78,7 @@ public class ProfileService {
 
     public void removeProfile(Profile profile) {
         try {
-            Files.deleteIfExists(Paths.get(profile.getProfileName().getFullname()));
+            Files.deleteIfExists(Paths.get(profile.getPropertyFile().getFullname()));
         } catch (IOException e) {
             logger.error("", e);
         }

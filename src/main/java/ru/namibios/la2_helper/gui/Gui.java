@@ -4,15 +4,12 @@ import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.Config;
-import ru.namibios.la2_helper.ExportService;
 import ru.namibios.la2_helper.Manager;
-import ru.namibios.la2_helper.dto.Profile;
 import ru.namibios.la2_helper.objects.PropertyFile;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.IOException;
 
 @Getter
 public class Gui {
@@ -33,7 +30,7 @@ public class Gui {
     public void update(){
         profileCb.removeAllItems();
 
-        String name = Config.instance().getProfile().getProfileName().getName();
+        String name = Config.instance().getProfile().getPropertyFile().getName();
 
         manager.getProfileService().loadProfiles()
                 .forEach(profileCb::addItem);
@@ -62,7 +59,7 @@ public class Gui {
 
         JLabel professionNameLabel = new JLabel("Profile: ");
 
-        profile = new JLabel(Config.instance().getProfile().getProfileName().getName());
+        profile = new JLabel(Config.instance().getProfile().getPropertyFile().getName());
         profile.setHorizontalAlignment(SwingConstants.CENTER);
 
         JLabel timeLabel = new JLabel("Timer: ");

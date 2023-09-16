@@ -10,6 +10,7 @@ import ru.namibios.la2_helper.gui.ResultView;
 import ru.namibios.la2_helper.objects.PropertyFile;
 import ru.namibios.la2_helper.objects.Screen;
 
+import javax.swing.*;
 import java.io.IOException;
 
 @Getter
@@ -57,6 +58,10 @@ public class Manager {
 
     public void initProfile() {
         profileView.init(null);
+    }
+
+    public void showDialog(String message) {
+        JOptionPane.showMessageDialog(null, message, "Warning", JOptionPane.ERROR_MESSAGE);
     }
 
     public void editProfile(Profile profile) {

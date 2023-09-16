@@ -1,5 +1,7 @@
 package ru.namibios.la2_helper.gui;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.Manager;
 import ru.namibios.la2_helper.dto.Profile;
 import ru.namibios.la2_helper.objects.PropertyFile;
@@ -9,6 +11,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class ProfileAction implements ActionListener {
+
+    private static final Logger logger = LoggerFactory.getLogger(ProfileAction.class);
 
     private final JFrame frame;
     private final Manager manager;
@@ -36,12 +40,13 @@ public class ProfileAction implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String profileName = profileNameF.getText();
         if (profileName.isEmpty()) {
-            System.out.println("Введите имя профиля");
+            logger.info("Введите имя профиля");
+            manager.showDialog("Введите имя профиля");
             return;
         }
 
         Profile profile = new Profile();
-        profile.setProfileName(PropertyFile.profileFile(profileName));
+        profile.setPropertyFile(PropertyFile.profileFile(profileName));
         profile.setProfession((String) cbMode.getSelectedItem());
         profile.setLvl(Integer.valueOf(lvlF.getText()));
         profile.setPAtk(Integer.valueOf(pAtkF.getText()));

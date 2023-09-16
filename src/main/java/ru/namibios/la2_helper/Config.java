@@ -86,7 +86,7 @@ public class Config {
 
             zone = new Rectangle(zoneX, zoneY, zoneW, zoneH);
 
-            Path personFolder = Paths.get(resources, profile.getProfileName().getName());
+            Path personFolder = Paths.get(resources, profile.getPropertyFile().getName());
             if (!Files.exists(personFolder)) {
                 logger.info("create dir: {}", personFolder);
                 Files.createDirectories(personFolder);

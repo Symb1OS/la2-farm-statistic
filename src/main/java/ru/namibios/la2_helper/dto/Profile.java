@@ -14,7 +14,7 @@ import ru.namibios.la2_helper.objects.PropertyFile;
 public class Profile {
 
     @JsonIgnore
-    private PropertyFile profileName;
+    private PropertyFile propertyFile;
 
     private String profession;
     private Integer lvl;

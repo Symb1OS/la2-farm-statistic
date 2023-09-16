@@ -17,7 +17,7 @@ public class ExportService {
     private void saveScreen(Screen screen, String name) {
         try {
 
-            screen.saveImage(Config.instance().getProfile().getProfileName().getName(), name);
+            screen.saveImage(Config.instance().getProfile().getPropertyFile().getName(), name);
 
         } catch (Exception e) {
             logger.error("", e);
@@ -40,7 +40,7 @@ public class ExportService {
     public void saveSession(FarmSession farmSession) {
         try {
 
-            String profileName = farmSession.getProfile().getProfileName().getName();
+            String profileName = farmSession.getProfile().getPropertyFile().getName();
             JsonUtils.toFile(String.format("farm_%s_%s.json", profileName, DateUtils.getYYYY_MM_DD_HH_MM_SS()), farmSession);
 
         } catch (IOException e) {
