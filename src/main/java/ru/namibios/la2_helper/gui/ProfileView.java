@@ -27,7 +27,11 @@ public class ProfileView {
         contentPane.setLayout(new GridLayout(8,2));
 
         JComboBox<String> cbMode = new JComboBox<>();
+
         manager.getProfileService().loadClasses().stream().sorted().forEach(cbMode::addItem);
+        if (profile != null) {
+            cbMode.setSelectedItem(profile.getProfession());
+        }
 
         contentPane.add(new JLabel("Profile name:"));
         JTextField profileNameF = new JTextField(profile != null ? profile.getPropertyFile().getName() : "");
