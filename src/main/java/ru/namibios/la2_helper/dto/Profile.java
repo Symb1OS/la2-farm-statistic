@@ -13,6 +13,8 @@ import ru.namibios.la2_helper.objects.PropertyFile;
 @ToString
 public class Profile {
 
+    private static final String DEFAULT = "default";
+
     @JsonIgnore
     private PropertyFile propertyFile;
 
@@ -22,5 +24,10 @@ public class Profile {
     private Integer mAtk;
     private Integer pDef;
     private Integer mDef;
+
+    @JsonIgnore
+    public boolean isDefault() {
+        return propertyFile.getName().equals(DEFAULT);
+    }
 
 }
