@@ -6,10 +6,15 @@ import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.Config;
 import ru.namibios.la2_helper.Manager;
 import ru.namibios.la2_helper.objects.PropertyFile;
+import ru.namibios.la2_helper.utils.Browser;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
 
 @Getter
 public class Gui {
@@ -92,6 +97,18 @@ public class Gui {
         preference.add(createProfile);
         preference.add(editProfile);
         menuBar.add(preference);
+
+        JMenu visualization = new JMenu("Visualization");
+
+        JMenuItem dataWrapper = new JMenuItem("Datawrapper");
+        dataWrapper.addActionListener(e -> {
+            Browser.openWebpage("https://app.datawrapper.de");
+        });
+
+        visualization.add(dataWrapper);
+
+        menuBar.add(visualization);
+
         frame.setJMenuBar(menuBar);
 
         JButton startBtn = new JButton("start");
