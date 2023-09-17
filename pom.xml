@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.namibios</groupId>
-    <artifactId>la2-helper</artifactId>
+    <artifactId>la2-farm-statistic</artifactId>
     <version>1.0</version>
 
     <dependencies>
@@ -44,7 +44,7 @@
     </properties>
 
     <build>
-        <finalName>la2-helper</finalName>
+        <finalName>la2-farm-statistic</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
