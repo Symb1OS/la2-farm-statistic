@@ -1,1 +1,1 @@
-java -classpath la2-farm-statistic.jar;libs\* ru.namibios.la2_helper.Application config
+java -classpath la2-farm-statistic.jar;libs\* ru.namibios.la2_farm_statistic.Application config
