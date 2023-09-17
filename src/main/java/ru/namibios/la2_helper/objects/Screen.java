@@ -1,9 +1,5 @@
 package ru.namibios.la2_helper.objects;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import ru.namibios.la2_helper.Config;
-
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -11,8 +7,6 @@ import java.io.File;
 import java.io.IOException;
 
 public class Screen {
-
-    private static final Logger logger = LoggerFactory.getLogger(Screen.class);
 
     private BufferedImage screenShot;
 
@@ -35,7 +29,7 @@ public class Screen {
 
     }
 
-    public Screen(BufferedImage screenShot) throws AWTException {
+    public Screen(BufferedImage screenShot){
         this.screenShot = screenShot;
     }
 
@@ -49,19 +43,6 @@ public class Screen {
 
     public BufferedImage getScreenShot() {
         return screenShot;
-    }
-
-    public void saveImage(String folder, String name) {
-        try {
-            String filename = Config.instance().getResources() + folder + "/" + name;
-            File file = new File(filename);
-            file.mkdirs();
-
-            ImageIO.write(screenShot, "jpg", file);
-
-        } catch (IOException e) {
-            logger.error("Exception " + e);
-        }
     }
 
 }

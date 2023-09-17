@@ -1,7 +1,5 @@
 package ru.namibios.la2_helper;
 
-import ru.namibios.la2_helper.dto.Loot;
-
 import java.util.List;
 
 abstract public class CsvExporter<V> {

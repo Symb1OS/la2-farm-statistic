@@ -10,11 +10,11 @@ import ru.namibios.la2_helper.utils.DateUtils;
 import ru.namibios.la2_helper.utils.JsonUtils;
 import ru.namibios.la2_helper.utils.StringUtils;
 
+import javax.imageio.ImageIO;
+import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -22,23 +22,26 @@ public class ExportService {
 
     private static final Logger logger = LoggerFactory.getLogger(ExportService.class);
 
-    private List<FarmSession> sessions = new ArrayList<>();
-
     private void saveScreen(Screen screen, String name) {
         try {
 
-            screen.saveImage(Config.instance().getProfile().getPropertyFile().getName(), name);
+            String folder = Config.instance().getProfile().getPropertyFile().getName();
+            String filename = Paths.get(Config.instance().getResources(), folder, name).toString();
 
+            File file = new File(filename);
+            if (file.mkdirs()) {
+                ImageIO.write(screen.getScreenShot(), "jpg", file);
+            }
         } catch (Exception e) {
             logger.error("", e);
         }
     }
 
-    public void saveLoot(Screen screen, String location, Long expValue, Long adenaValue, Long lCoinValue) {
+    public void saveLoot(Screen screen, String location) {
         try {
 
-            String format = "adena_%s__exp_%s__lcoin_%s__%s__%s__%s.jpg";
-            String name = String.format(format, adenaValue, expValue, lCoinValue, StringUtils.replaceSpace(location), 5, DateUtils.getYYYY_MM_DD_HH_MM_SS());
+            String format = "%s__%s__%s.jpg";
+            String name = String.format(format, StringUtils.replaceSpace(location), Config.instance().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
 
             saveScreen(screen, name);
 
