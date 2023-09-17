@@ -11,10 +11,6 @@ import ru.namibios.la2_helper.utils.Browser;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
 
 @Getter
 public class Gui {
@@ -103,6 +99,7 @@ public class Gui {
         JMenuItem csv = new JMenuItem("Export to csv");
         csv.addActionListener(e -> {
             manager.getExportService().saveCsv();
+            manager.showInfoDialog("csv successful exported");
         });
 
         JMenuItem dataWrapper = new JMenuItem("Datawrapper");

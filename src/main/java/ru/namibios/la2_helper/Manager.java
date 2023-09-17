@@ -60,8 +60,12 @@ public class Manager {
         profileView.init(null);
     }
 
-    public void showDialog(String message) {
+    public void showErrorDialog(String message) {
         JOptionPane.showMessageDialog(null, message, "Warning", JOptionPane.ERROR_MESSAGE);
+    }
+
+    public void showInfoDialog(String message) {
+        JOptionPane.showMessageDialog(null, message, "Info", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public void editProfile(Profile profile) {
