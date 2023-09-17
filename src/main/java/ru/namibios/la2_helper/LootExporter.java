@@ -8,7 +8,7 @@ public class LootExporter extends CsvExporter<Loot> {
 
     @Override
     public String[] headers() {
-        return new String[]{"Location", "Exp", "Adena", "Lcoin"};
+        return new String[]{"Location", "Exp", "Adena", "L-coin"};
     }
 
     @Override
