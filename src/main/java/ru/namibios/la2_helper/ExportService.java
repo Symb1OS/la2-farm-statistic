@@ -3,6 +3,7 @@ package ru.namibios.la2_helper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_helper.dto.FarmSession;
+import ru.namibios.la2_helper.dto.Loot;
 import ru.namibios.la2_helper.dto.Session;
 import ru.namibios.la2_helper.objects.Screen;
 import ru.namibios.la2_helper.utils.DateUtils;
@@ -10,10 +11,12 @@ import ru.namibios.la2_helper.utils.JsonUtils;
 import ru.namibios.la2_helper.utils.StringUtils;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ExportService {
 
@@ -69,6 +72,31 @@ public class ExportService {
 
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public void saveCsv() {
+
+        try {
+
+            String profileName = Config.instance().getProfile().getPropertyFile().getName();
+            String json = String.format("farm_%s.json", profileName);
+            String csv = String.format("farm_%s.csv", profileName);
+
+            logger.info("export {} to {}", json, csv);
+
+            Session session = loadSession(json);
+            List<Loot> loots = session.getSessions().stream()
+                    .map(FarmSession::getLoot)
+                    .collect(Collectors.toList());
+
+            LootExporter lootExporter = new LootExporter();
+            String export = lootExporter.export(loots);
+
+            Files.writeString(Paths.get(csv), export);
+
+        } catch (IOException e) {
+            logger.error("", e);
         }
     }
 

@@ -100,11 +100,17 @@ public class Gui {
 
         JMenu visualization = new JMenu("Visualization");
 
+        JMenuItem csv = new JMenuItem("Export to csv");
+        csv.addActionListener(e -> {
+            manager.getExportService().saveCsv();
+        });
+
         JMenuItem dataWrapper = new JMenuItem("Datawrapper");
         dataWrapper.addActionListener(e -> {
             Browser.openWebpage("https://app.datawrapper.de");
         });
 
+        visualization.add(csv);
         visualization.add(dataWrapper);
 
         menuBar.add(visualization);
