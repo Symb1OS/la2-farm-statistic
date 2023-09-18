@@ -4,6 +4,7 @@ import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_farm_statistic.dto.Profile;
+import ru.namibios.la2_farm_statistic.gui.ConfigView;
 import ru.namibios.la2_farm_statistic.gui.Gui;
 import ru.namibios.la2_farm_statistic.gui.ProfileView;
 import ru.namibios.la2_farm_statistic.gui.ResultView;
@@ -18,6 +19,8 @@ public class Manager {
     private static final Logger logger = LoggerFactory.getLogger(Manager.class);
 
     public Gui gui;
+
+    public ConfigView configView;
 
     public ResultView resultView;
 
@@ -35,6 +38,7 @@ public class Manager {
         this.gui = new Gui(this);
         this.resultView = new ResultView(this);
         this.profileView = new ProfileView(this);
+        this.configView = new ConfigView(this);
 
         this.taskService = new TaskService(this);
         this.profileService = new ProfileService();
@@ -59,6 +63,8 @@ public class Manager {
         profileView.init(null);
     }
 
+    public void initConfig() {configView.initConfig();}
+
     public void showErrorDialog(String message) {
         JOptionPane.showMessageDialog(null, message, "Warning", JOptionPane.ERROR_MESSAGE);
     }
@@ -81,4 +87,5 @@ public class Manager {
             logger.error("", io);
         }
     }
+
 }

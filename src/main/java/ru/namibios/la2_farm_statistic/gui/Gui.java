@@ -77,6 +77,12 @@ public class Gui {
 
         JMenu preference = new JMenu("Preference");
 
+        JMenuItem config = new JMenuItem("Config");
+        config.addActionListener(e -> {
+            logger.info("Edit config");
+            manager.initConfig();
+        });
+
         JMenuItem editProfile = new JMenuItem("Edit profile");
         editProfile.addActionListener(e -> {
             logger.info("Edit current profile");
@@ -89,6 +95,7 @@ public class Gui {
             manager.initProfile();
         });
 
+        preference.add(config);
         preference.add(createProfile);
         preference.add(editProfile);
         menuBar.add(preference);
@@ -113,11 +120,11 @@ public class Gui {
 
         frame.setJMenuBar(menuBar);
 
-        JButton startBtn = new JButton("start");
+        JButton startBtn = new JButton("Start");
         ActionListener start = new StartAction(manager);
         startBtn.addActionListener(start);
 
-        JButton stopBtn = new JButton("stop");
+        JButton stopBtn = new JButton("Stop");
         ActionListener stop = new StopAction(manager);
         stopBtn.addActionListener(stop);
 
