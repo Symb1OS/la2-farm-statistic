@@ -8,7 +8,6 @@ import ru.namibios.la2_farm_statistic.dto.Profile;
 
 import java.awt.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
@@ -85,12 +84,6 @@ public class Config {
             fullScreen = new Rectangle(0, 0, fullScreenX, fullScreenY);
 
             zone = new Rectangle(zoneX, zoneY, zoneW, zoneH);
-
-            Path personFolder = PathLoader.profileDir(profile.getPropertyFileName());
-            if (!Files.exists(personFolder)) {
-                logger.info("create dir: {}", personFolder);
-                Files.createDirectories(personFolder);
-            }
 
         } catch (Exception e) {
             logger.error("", e);
