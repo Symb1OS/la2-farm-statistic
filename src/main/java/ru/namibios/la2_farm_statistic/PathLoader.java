@@ -1,13 +1,21 @@
 package ru.namibios.la2_farm_statistic;
 
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class PathLoader {
 
     private static final String RESOURCES = "resources";
 
+    private static final String ACTIVE_PROFILE_NAME = "active-profile";
+    private static final String DEFAULT_PROFILE_NAME = "default.profile";
+    private static final String PROFILE_FORMAT = "%s.profile";
+    public static final String PROFILE_EXT = ".profile";
+
     private static final String FARM_JSON = "farm.json";
     private static final String FARM_CSV = "farm.csv";
+
+    private static final String FILE_CLASSES = "classes";
 
     private static final String FORMAT_LOOT = "%s__%s__%s.jpg";
     public static String lootPath(String profile, String location, Long timer, String date){
@@ -21,5 +29,26 @@ public class PathLoader {
     public static String csvFarmPath(String profile){
         return Paths.get(RESOURCES, profile, FARM_CSV).toString();
     }
+
+    public static Path activeProfile() {
+        return Paths.get(ACTIVE_PROFILE_NAME);
+    }
+
+    public static Path pathDefaultProfile() {
+        return Paths.get(DEFAULT_PROFILE_NAME);
+    }
+
+    public static Path profile(String name) {
+        return Paths.get(String.format(PROFILE_FORMAT, name));
+    }
+
+    public static Path classes() {
+        return Paths.get(FILE_CLASSES);
+    }
+
+    public static String profilesDir() {
+        return System.getProperty("user.dir");
+    }
+
 
 }
