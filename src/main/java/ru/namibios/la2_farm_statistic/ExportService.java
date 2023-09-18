@@ -25,10 +25,8 @@ public class ExportService {
     private void saveScreen(Screen screen, String name) {
         try {
 
-            String folder = Config.instance().getProfile().getPropertyFile().getName();
-            String filename = Paths.get(Config.instance().getResources(), folder, name).toString();
+            File file = new File(name);
 
-            File file = new File(filename);
             if (file.mkdirs()) {
                 ImageIO.write(screen.getScreenShot(), "jpg", file);
             }
@@ -40,8 +38,7 @@ public class ExportService {
     public void saveLoot(Screen screen, String location) {
         try {
 
-            String format = "%s__%s__%s.jpg";
-            String name = String.format(format, StringUtils.replaceSpace(location), Config.instance().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
+            String name = PathLoader.lootPath(Config.instance().getProfile().getPropertyFile().getName(),StringUtils.replaceSpace(location), Config.instance().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
 
             saveScreen(screen, name);
 
@@ -63,7 +60,8 @@ public class ExportService {
     public void saveSession(FarmSession farmSession) {
         try {
 
-            String name = String.format("farm_%s.json", farmSession.getProfile().getPropertyFile().getName());
+            String name = PathLoader.jsonFarmPath(farmSession.getProfile().getPropertyFile().getName());
+
             logger.info("save session {} : {}", name, farmSession);
 
             Session session = loadSession(name);
@@ -83,8 +81,8 @@ public class ExportService {
         try {
 
             String profileName = Config.instance().getProfile().getPropertyFile().getName();
-            String json = String.format("farm_%s.json", profileName);
-            String csv = String.format("farm_%s.csv", profileName);
+            String json = PathLoader.jsonFarmPath(profileName);
+            String csv = PathLoader.csvFarmPath(profileName);
 
             logger.info("export {} to {}", json, csv);
 
