@@ -3,7 +3,6 @@ package ru.namibios.la2_farm_statistic;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_farm_statistic.dto.Profile;
-import ru.namibios.la2_farm_statistic.objects.PropertyFile;
 import ru.namibios.la2_farm_statistic.utils.JsonUtils;
 
 import java.io.File;
@@ -21,8 +20,8 @@ public class ProfileService {
     private static final Logger logger = LoggerFactory.getLogger(ProfileService.class);
 
     public Profile loadProfile(String name) throws IOException {
-        Profile profile = (Profile) JsonUtils.read(name, Profile.class);
-        profile.setPropertyFile(PropertyFile.profileFile(name));
+        Profile profile = (Profile) JsonUtils.read(PathLoader.profile(name).toString(), Profile.class);
+        profile.setPropertyFileName(name);
 
         return profile;
     }
@@ -38,8 +37,7 @@ public class ProfileService {
         }
 
         Profile profile = (Profile) JsonUtils.read(activeProfile, Profile.class);
-
-        profile.setPropertyFile(PropertyFile.profileFile(activeProfile));
+        profile.setPropertyFileName(activeProfile.replaceAll(".profile", ""));
 
         return profile;
 
@@ -47,7 +45,7 @@ public class ProfileService {
 
     public void saveProfile(Profile profile) {
         try {
-            Path profileFormat = PathLoader.profile(profile.getPropertyFile().getName());
+            Path profileFormat = PathLoader.profile(profile.getPropertyFileName());
             Files.writeString(PathLoader.activeProfile(), profileFormat.toString());
             JsonUtils.toFile(profileFormat.toString(), profile);
         } catch (Exception e) {
@@ -74,7 +72,7 @@ public class ProfileService {
 
     public void removeProfile(Profile profile) {
         try {
-            Files.deleteIfExists(Paths.get(profile.getPropertyFile().getFullname()));
+            Files.deleteIfExists(PathLoader.profile(profile.getPropertyFileName()));
         } catch (IOException e) {
             logger.error("", e);
         }

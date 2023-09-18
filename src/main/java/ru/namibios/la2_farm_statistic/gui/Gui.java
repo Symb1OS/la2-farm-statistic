@@ -5,7 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_farm_statistic.Config;
 import ru.namibios.la2_farm_statistic.Manager;
-import ru.namibios.la2_farm_statistic.objects.PropertyFile;
 import ru.namibios.la2_farm_statistic.utils.Browser;
 
 import javax.swing.*;
@@ -31,7 +30,7 @@ public class Gui {
     public void update(){
         profileCb.removeAllItems();
 
-        String name = Config.instance().getProfile().getPropertyFile().getName();
+        String name = Config.instance().getProfile().getPropertyFileName();
 
         manager.getProfileService().loadProfiles()
                 .forEach(profileCb::addItem);
@@ -54,13 +53,13 @@ public class Gui {
         profileCb.addActionListener(e -> {
             String item = (String) profileCb.getSelectedItem();
             if (item != null) {
-                manager.updateProfile(PropertyFile.profileFile(item));
+                manager.updateProfile(item);
             }
         });
 
         JLabel professionNameLabel = new JLabel("Profile: ");
 
-        profile = new JLabel(Config.instance().getProfile().getPropertyFile().getName());
+        profile = new JLabel(Config.instance().getProfile().getPropertyFileName());
         profile.setHorizontalAlignment(SwingConstants.CENTER);
 
         JLabel timeLabel = new JLabel("Timer: ");

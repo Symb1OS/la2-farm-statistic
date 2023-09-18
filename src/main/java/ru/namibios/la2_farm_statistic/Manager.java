@@ -7,7 +7,6 @@ import ru.namibios.la2_farm_statistic.dto.Profile;
 import ru.namibios.la2_farm_statistic.gui.Gui;
 import ru.namibios.la2_farm_statistic.gui.ProfileView;
 import ru.namibios.la2_farm_statistic.gui.ResultView;
-import ru.namibios.la2_farm_statistic.objects.PropertyFile;
 import ru.namibios.la2_farm_statistic.objects.Screen;
 
 import javax.swing.*;
@@ -72,11 +71,11 @@ public class Manager {
         profileView.init(profile);
     }
 
-    public void updateProfile(PropertyFile selectedItem) {
-        logger.info("Load profile: {}", selectedItem.getFullname());
+    public void updateProfile(String selectedItem) {
+        logger.info("Load profile: {}", selectedItem);
         Profile profile;
         try {
-            profile = profileService.loadProfile(selectedItem.getFullname());
+            profile = profileService.loadProfile(selectedItem);
             Config.instance().setProfile(profile);
         } catch (IOException io) {
             logger.error("", io);

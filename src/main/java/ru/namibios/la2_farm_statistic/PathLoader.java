@@ -42,13 +42,16 @@ public class PathLoader {
         return Paths.get(String.format(PROFILE_FORMAT, name));
     }
 
-    public static Path classes() {
-        return Paths.get(FILE_CLASSES);
-    }
-
     public static String profilesDir() {
         return System.getProperty("user.dir");
     }
 
+    public static Path profileDir(String name) {
+        return Paths.get(RESOURCES, name);
+    }
+
+    public static Path classes() {
+        return Paths.get(FILE_CLASSES);
+    }
 
 }

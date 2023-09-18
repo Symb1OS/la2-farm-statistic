@@ -38,7 +38,7 @@ public class ExportService {
     public void saveLoot(Screen screen, String location) {
         try {
 
-            String name = PathLoader.lootPath(Config.instance().getProfile().getPropertyFile().getName(),StringUtils.replaceSpace(location), Config.instance().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
+            String name = PathLoader.lootPath(Config.instance().getProfile().getPropertyFileName(),StringUtils.replaceSpace(location), Config.instance().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
 
             saveScreen(screen, name);
 
@@ -60,7 +60,7 @@ public class ExportService {
     public void saveSession(FarmSession farmSession) {
         try {
 
-            String name = PathLoader.jsonFarmPath(farmSession.getProfile().getPropertyFile().getName());
+            String name = PathLoader.jsonFarmPath(farmSession.getProfile().getPropertyFileName());
 
             logger.info("save session {} : {}", name, farmSession);
 
@@ -80,7 +80,7 @@ public class ExportService {
 
         try {
 
-            String profileName = Config.instance().getProfile().getPropertyFile().getName();
+            String profileName = Config.instance().getProfile().getPropertyFileName();
             String json = PathLoader.jsonFarmPath(profileName);
             String csv = PathLoader.csvFarmPath(profileName);
 

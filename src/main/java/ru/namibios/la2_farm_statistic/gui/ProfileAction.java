@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_farm_statistic.Manager;
 import ru.namibios.la2_farm_statistic.dto.Profile;
-import ru.namibios.la2_farm_statistic.objects.PropertyFile;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -46,7 +45,7 @@ public class ProfileAction implements ActionListener {
         }
 
         Profile profile = new Profile();
-        profile.setPropertyFile(PropertyFile.profileFile(profileName));
+        profile.setPropertyFileName(profileName);
         profile.setProfession((String) cbMode.getSelectedItem());
         profile.setLvl(Integer.valueOf(lvlF.getText()));
         profile.setPAtk(Integer.valueOf(pAtkF.getText()));

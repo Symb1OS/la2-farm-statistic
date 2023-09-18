@@ -25,7 +25,7 @@ public class DeleteProfileAction implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        logger.info("Delete profile : {}", profile.getPropertyFile().getFullname());
+        logger.info("Delete profile : {}", profile.getPropertyFileName());
 
         manager.getProfileService().removeProfile(profile);
         manager.updateGui();

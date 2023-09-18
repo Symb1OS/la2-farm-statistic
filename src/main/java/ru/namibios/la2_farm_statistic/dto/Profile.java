@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import ru.namibios.la2_farm_statistic.objects.PropertyFile;
 
 @Data
 @AllArgsConstructor
@@ -16,7 +15,7 @@ public class Profile {
     private static final String DEFAULT = "default";
 
     @JsonIgnore
-    private PropertyFile propertyFile;
+    private String propertyFileName;
 
     private String profession;
     private Integer lvl;
@@ -27,7 +26,7 @@ public class Profile {
 
     @JsonIgnore
     public boolean isDefault() {
-        return propertyFile.getName().equals(DEFAULT);
+        return propertyFileName.equals(DEFAULT);
     }
 
 }
