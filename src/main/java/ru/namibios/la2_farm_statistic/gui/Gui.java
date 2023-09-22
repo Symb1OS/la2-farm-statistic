@@ -10,6 +10,7 @@ import ru.namibios.la2_farm_statistic.utils.Browser;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 @Getter
 public class Gui {
@@ -63,7 +64,7 @@ public class Gui {
         profile.setHorizontalAlignment(SwingConstants.CENTER);
 
         JLabel timeLabel = new JLabel("Timer: ");
-        timeField = new JLabel(String.valueOf(Config.instance().getTimer()));
+        timeField = new JLabel(String.valueOf(Config.instance().getConfigFile().getTimer()));
         timeField.setFont(timesRoman);
         timeField.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -104,8 +105,16 @@ public class Gui {
 
         JMenuItem csv = new JMenuItem("Export to csv");
         csv.addActionListener(e -> {
-            manager.getExportService().saveCsv();
-            manager.showInfoDialog("csv successful exported");
+            try {
+                manager.getExportService().saveCsv();
+                manager.showInfoDialog(
+                        "csv successful exported: resources/"
+                        + Config.instance().getProfile().getPropertyFileName()
+                        + "/farm.csv");
+            } catch (IOException io) {
+                logger.error("", io);
+                manager.showErrorDialog("No data");
+            }
         });
 
         JMenuItem dataWrapper = new JMenuItem("Datawrapper");

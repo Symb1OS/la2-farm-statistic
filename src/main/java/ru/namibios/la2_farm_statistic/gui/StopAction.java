@@ -18,7 +18,7 @@ public class StopAction implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (manager.getTaskService().stopTimer()) {
-            manager.getGui().timeField.setText(String.valueOf(Config.instance().getTimer()));
+            manager.getGui().timeField.setText(String.valueOf(Config.instance().getConfigFile().getTimer()));
         }
 
     }

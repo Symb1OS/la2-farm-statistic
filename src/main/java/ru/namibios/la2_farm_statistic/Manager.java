@@ -4,10 +4,7 @@ import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_farm_statistic.dto.Profile;
-import ru.namibios.la2_farm_statistic.gui.ConfigView;
-import ru.namibios.la2_farm_statistic.gui.Gui;
-import ru.namibios.la2_farm_statistic.gui.ProfileView;
-import ru.namibios.la2_farm_statistic.gui.ResultView;
+import ru.namibios.la2_farm_statistic.gui.*;
 import ru.namibios.la2_farm_statistic.objects.Screen;
 
 import javax.swing.*;
@@ -24,6 +21,8 @@ public class Manager {
 
     public ResultView resultView;
 
+    public ScreenView screenView;
+
     public final ProfileView profileView;
 
     private final TaskService taskService;
@@ -39,6 +38,7 @@ public class Manager {
         this.resultView = new ResultView(this);
         this.profileView = new ProfileView(this);
         this.configView = new ConfigView(this);
+        this.screenView = new ScreenView(this);
 
         this.taskService = new TaskService(this);
         this.profileService = new ProfileService();
@@ -75,6 +75,14 @@ public class Manager {
 
     public void editProfile(Profile profile) {
         profileView.init(profile);
+    }
+
+    public void showScreen() {
+        screenView.show();
+    }
+
+    public void updateConfig() {
+        Config.instance().saveConfigFile();
     }
 
     public void updateProfile(String selectedItem) {

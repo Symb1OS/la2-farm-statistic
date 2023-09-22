@@ -16,6 +16,7 @@ public class PathLoader {
     private static final String FARM_CSV = "farm.csv";
 
     private static final String FILE_CLASSES = "classes";
+    private static final String FILE_CONFIG = "config.json";
 
     private static final String FORMAT_LOOT = "%s__%s__%s.jpg";
     public static String lootPath(String profile, String location, Long timer, String date){
@@ -52,6 +53,10 @@ public class PathLoader {
 
     public static Path classes() {
         return Paths.get(FILE_CLASSES);
+    }
+
+    public static Path config() {
+        return Paths.get(FILE_CONFIG);
     }
 
 }

@@ -38,7 +38,7 @@ public class ExportService {
     public void saveLoot(Screen screen, String location) {
         try {
 
-            String name = PathLoader.lootPath(Config.instance().getProfile().getPropertyFileName(),StringUtils.replaceSpace(location), Config.instance().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
+            String name = PathLoader.lootPath(Config.instance().getProfile().getPropertyFileName(),StringUtils.replaceSpace(location), Config.instance().getConfigFile().getTimer(), DateUtils.getYYYY_MM_DD_HH_MM_SS());
 
             saveScreen(screen, name);
 
@@ -76,29 +76,24 @@ public class ExportService {
         }
     }
 
-    public void saveCsv() {
+    public void saveCsv() throws IOException {
 
-        try {
+        String profileName = Config.instance().getProfile().getPropertyFileName();
+        String json = PathLoader.jsonFarmPath(profileName);
+        String csv = PathLoader.csvFarmPath(profileName);
 
-            String profileName = Config.instance().getProfile().getPropertyFileName();
-            String json = PathLoader.jsonFarmPath(profileName);
-            String csv = PathLoader.csvFarmPath(profileName);
+        logger.info("export {} to {}", json, csv);
 
-            logger.info("export {} to {}", json, csv);
+        Session session = loadSession(json);
+        List<Loot> loots = session.getSessions().stream()
+                .map(FarmSession::getLoot)
+                .collect(Collectors.toList());
 
-            Session session = loadSession(json);
-            List<Loot> loots = session.getSessions().stream()
-                    .map(FarmSession::getLoot)
-                    .collect(Collectors.toList());
+        LootExporter lootExporter = new LootExporter();
+        String export = lootExporter.export(loots);
 
-            LootExporter lootExporter = new LootExporter();
-            String export = lootExporter.export(loots);
+        Files.writeString(Paths.get(csv), export);
 
-            Files.writeString(Paths.get(csv), export);
-
-        } catch (IOException e) {
-            logger.error("", e);
-        }
     }
 
 }

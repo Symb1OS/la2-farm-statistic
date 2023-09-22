@@ -4,93 +4,28 @@ package ru.namibios.la2_farm_statistic;
 import lombok.Data;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.namibios.la2_farm_statistic.dto.ConfigFile;
 import ru.namibios.la2_farm_statistic.dto.Profile;
+import ru.namibios.la2_farm_statistic.utils.JsonUtils;
 
 import java.awt.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.List;
+import java.io.IOException;
 
 @Data
 public class Config {
 
     private static final Logger logger = LoggerFactory.getLogger(Config.class);
 
-    public String resources = "resources/";
+    private ConfigFile configFile;
 
     private Profile profile;
-
-    private Long timer;
-
-    private Integer fullScreenX;
-    private Integer fullScreenY;
-
-    private Integer zoneX;
-    private Integer zoneY;
-    private Integer zoneW;
-    private Integer zoneH;
-
-    private static Config instance;
 
     private Rectangle fullScreen;
     private Rectangle zone;
 
     private ProfileService profileService = new ProfileService();
 
-    public Config() {
-
-        try {
-
-            profile = profileService.loadActiveProfile();
-            logger.info(profile.toString());
-
-            List<String> configFile = Files.readAllLines(Paths.get(System.getProperty("configFile")));
-
-            for (String line : configFile) {
-                if (line.isEmpty() || line.startsWith("#")) {
-                    continue;
-                }
-
-                String[] split = line.split(":");
-                System.setProperty(split[0], split[1].trim());
-            }
-
-            timer = Long.valueOf(System.getProperty("timer", "5"));
-            logger.info("timer: {} minutes", timer );
-
-            Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-            int width = (int) screenSize.getWidth();
-            int height = (int) screenSize.getHeight();
-
-            fullScreenX = width;
-            logger.info("fullscreen_x: {}", width);
-
-            fullScreenY = height;
-            logger.info("fullscreen_y: {}", height);
-
-            zoneX = Integer.valueOf(System.getProperty("zone_x"));
-            logger.info("zone_x: {}", zoneX);
-
-            zoneY = Integer.valueOf(System.getProperty("zone_y"));
-            logger.info("zone_y: {}", zoneY);
-
-            zoneW = Integer.valueOf(System.getProperty("zone_w"));
-            logger.info("zone_w: {}", zoneW);
-
-            zoneH = Integer.valueOf(System.getProperty("zone_h"));
-            logger.info("zone_h: {}", zoneH);
-
-
-            fullScreen = new Rectangle(0, 0, fullScreenX, fullScreenY);
-
-            zone = new Rectangle(zoneX, zoneY, zoneW, zoneH);
-
-        } catch (Exception e) {
-            logger.error("", e);
-            throw new RuntimeException();
-        }
-
-    }
+    private static Config instance;
 
     public static Config instance() {
         if (instance != null) {
@@ -99,6 +34,66 @@ public class Config {
             instance = new Config();
         }
         return instance;
+    }
+
+    public void saveConfigFile() {
+        try {
+            logger.info("Update config");
+            JsonUtils.toFile(PathLoader.config().toString(), configFile);
+        } catch (Exception e) {
+            logger.info("", e);
+        }
+    }
+
+    private ConfigFile defaultConfigFile() {
+        ConfigFile configFile = new ConfigFile();
+        configFile.setTimer(5L);
+
+        configFile.setZoneX(0);
+        configFile.setZoneY(850);
+        configFile.setZoneW(1000);
+        configFile.setZoneH(590);
+
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int width = (int) screenSize.getWidth();
+        int height = (int) screenSize.getHeight();
+
+        configFile.setFullScreenX(width);
+        configFile.setFullScreenY(height);
+
+        return configFile;
+    }
+
+    public Config() {
+
+        try {
+
+            profile = profileService.loadActiveProfile();
+            logger.info(profile.toString());
+
+        } catch (IOException ioException) {
+            logger.error("", ioException);
+            throw new RuntimeException();
+        }
+
+        try {
+
+            logger.info("Load config file: {}", PathLoader.config().toFile());
+            configFile = (ConfigFile) JsonUtils.read(PathLoader.config().toString(), ConfigFile.class);
+
+        } catch (Exception e) {
+            logger.info("Create new default config");
+            configFile = defaultConfigFile();
+            try {
+                JsonUtils.toFile(PathLoader.config().toString(), configFile);
+            } catch (Exception ee) {
+                logger.error("", ee);
+                throw new RuntimeException();
+            }
+        }
+
+        fullScreen = new Rectangle(0, 0, configFile.getFullScreenX(), configFile.getFullScreenY());
+        zone = new Rectangle(configFile.getZoneX(), configFile.getZoneY(), configFile.getZoneW(), configFile.getZoneH());
     }
 
 }
