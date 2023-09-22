@@ -39,8 +39,8 @@ public class ProfileAction implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String profileName = profileNameF.getText();
         if (profileName.isEmpty()) {
-            logger.info("Введите имя профиля");
-            manager.showErrorDialog("Введите имя профиля");
+            logger.info("Enter profile name");
+            manager.showErrorDialog("Enter profile name");
             return;
         }
 
