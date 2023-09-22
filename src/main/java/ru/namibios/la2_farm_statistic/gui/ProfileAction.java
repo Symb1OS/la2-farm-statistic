@@ -40,7 +40,7 @@ public class ProfileAction implements ActionListener {
         String profileName = profileNameF.getText();
         if (profileName.isEmpty()) {
             logger.info("Enter profile name");
-            manager.showErrorDialog("Enter profile name");
+            manager.showErrorDialog(MessageDialog.ENTER_PROFILE_NAME);
             return;
         }
 

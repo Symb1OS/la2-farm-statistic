@@ -107,13 +107,10 @@ public class Gui {
         csv.addActionListener(e -> {
             try {
                 manager.getExportService().saveCsv();
-                manager.showInfoDialog(
-                        "csv successful exported: resources/"
-                        + Config.instance().getProfile().getPropertyFileName()
-                        + "/farm.csv");
+                manager.showInfoDialog(MessageDialog.EXPORT_CSV);
             } catch (IOException io) {
                 logger.error("", io);
-                manager.showErrorDialog("No data");
+                manager.showErrorDialog(MessageDialog.NO_DATA);
             }
         });
 
