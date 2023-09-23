@@ -11,7 +11,7 @@
     <fileSets>
 
         <fileSet>
-            <directory>target/la2_helper</directory>
+            <directory>target/la2-farm-statistic</directory>
             <outputDirectory>\</outputDirectory>
         </fileSet>
 
