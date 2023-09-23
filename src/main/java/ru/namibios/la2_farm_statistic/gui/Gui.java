@@ -44,8 +44,6 @@ public class Gui {
 
         JFrame frame = new JFrame();
 
-        Font timesRoman = new Font("TimesRoman", Font.BOLD, 22);
-
         Container contentPane = frame.getContentPane();
 
         contentPane.setLayout(new GridLayout(3,1));
@@ -65,7 +63,7 @@ public class Gui {
 
         JLabel timeLabel = new JLabel("Timer: ");
         timeField = new JLabel(String.valueOf(Config.instance().getConfigFile().getTimer()));
-        timeField.setFont(timesRoman);
+        timeField.setFont(Fonts.TIMES_ROMAN_22);
         timeField.setHorizontalAlignment(SwingConstants.CENTER);
 
         contentPane.add(professionNameLabel);
