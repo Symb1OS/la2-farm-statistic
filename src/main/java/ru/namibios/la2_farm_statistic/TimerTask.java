@@ -29,7 +29,7 @@ public class TimerTask implements Runnable {
         this.manager = manager;
         this.timeField = timeField;
 
-        this.time = Config.instance().getTimer() * 1000 * 60L;
+        this.time = Config.instance().getConfigFile().getTimer() * 1000 * 60L;
 //        this.time =  1000L;
 
         this.timer = time;

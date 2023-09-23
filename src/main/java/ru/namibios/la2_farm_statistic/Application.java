@@ -11,14 +11,6 @@ public class Application {
 
         logger.info("start application");
 
-        if (args.length != 1) {
-            throw new RuntimeException("config file is expected on args");
-        }
-
-        String configFile = args[0];
-
-        System.setProperty("configFile", configFile);
-
         Manager manager = new Manager();
         manager.initGui();
 

@@ -24,7 +24,7 @@ public class ScreenView {
         Container contentPane = frame.getContentPane();
         contentPane.setLayout(new BorderLayout());
 
-        ImageIcon icon = new ImageIcon("/home/symbios/work/git/la2-helper/resources/11/1__5__20230922_140045.jpg");
+        ImageIcon icon = new ImageIcon("stat.jpg");
         JLabel image = new JLabel(icon);
 
         contentPane.add(new JLabel("Переместите окно туда, где будет видно ваши статы и результаты фарма. Пример:"), BorderLayout.NORTH);
