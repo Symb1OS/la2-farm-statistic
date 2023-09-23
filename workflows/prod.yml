@@ -1,0 +1,19 @@
+name: prod build
+on:
+  push:
+    tags:
+      - '*'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build application
+        run: ./mvnw -Dmaven.test.skip=true clean package
+      - name: Copy build
+        run: |
+          cp target/la2-farm-statistic.zip ~/docker-volume/prod/fishing-resources/la2-farm-statistic.zip
+      - name: Copy version
+        run: |
+          cp target/classes/version ~/docker-volume/prod/fishing-resources/la2-farm-statistic-version.txt
