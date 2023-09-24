@@ -6,6 +6,8 @@ import java.nio.file.Paths;
 public class PathLoader {
 
     private static final String PROFILES = "profiles";
+
+    private static final String FARM = "farm";
     private static final String RESOURCES = "resources";
 
     private static final String ACTIVE_PROFILE_NAME = "active-profile";
@@ -21,15 +23,15 @@ public class PathLoader {
 
     private static final String FORMAT_LOOT = "%s__%s__%s.jpg";
     public static String lootPath(String profile, String location, Long timer, String date){
-        return Paths.get(RESOURCES, profile, String.format(FORMAT_LOOT, location, timer, date)).toString();
+        return Paths.get(FARM, profile, String.format(FORMAT_LOOT, location, timer, date)).toString();
     }
 
     public static String jsonFarmPath(String profile){
-        return Paths.get(RESOURCES, profile, FARM_JSON).toString();
+        return Paths.get(FARM, profile, FARM_JSON).toString();
     }
 
     public static String csvFarmPath(String profile){
-        return Paths.get(RESOURCES, profile, FARM_CSV).toString();
+        return Paths.get(FARM, profile, FARM_CSV).toString();
     }
 
     public static Path activeProfile() {
