@@ -79,10 +79,9 @@
                                     <directory>./</directory>
                                     <includes>
                                         <include>profiles/</include>
+                                        <include>resources/</include>
                                         <include>config.json</include>
-                                        <include>classes</include>
                                         <include>run.bat</include>
-                                        <include>stat.jpg</include>
                                     </includes>
                                 </resource>
                             </resources>

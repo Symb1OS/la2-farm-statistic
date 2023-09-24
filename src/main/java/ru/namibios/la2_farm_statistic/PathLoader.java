@@ -55,7 +55,11 @@ public class PathLoader {
     }
 
     public static Path classes() {
-        return Paths.get(FILE_CLASSES);
+        return Paths.get(RESOURCES, FILE_CLASSES);
+    }
+
+    public static Path statsJPG() {
+        return Paths.get(RESOURCES, "stat.jpg");
     }
 
     public static Path config() {

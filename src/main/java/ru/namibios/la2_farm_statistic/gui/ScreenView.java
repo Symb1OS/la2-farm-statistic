@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.namibios.la2_farm_statistic.Config;
 import ru.namibios.la2_farm_statistic.Manager;
+import ru.namibios.la2_farm_statistic.PathLoader;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,7 +25,7 @@ public class ScreenView {
         Container contentPane = frame.getContentPane();
         contentPane.setLayout(new BorderLayout());
 
-        ImageIcon icon = new ImageIcon("stat.jpg");
+        ImageIcon icon = new ImageIcon(PathLoader.statsJPG().toString());
         JLabel image = new JLabel(icon);
 
         contentPane.add(new JLabel("Переместите окно туда, где будет видно ваши статы и результаты фарма. Пример:"), BorderLayout.NORTH);
