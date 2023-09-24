@@ -5,6 +5,7 @@ import java.nio.file.Paths;
 
 public class PathLoader {
 
+    private static final String PROFILES = "profiles";
     private static final String RESOURCES = "resources";
 
     private static final String ACTIVE_PROFILE_NAME = "active-profile";
@@ -32,19 +33,19 @@ public class PathLoader {
     }
 
     public static Path activeProfile() {
-        return Paths.get(ACTIVE_PROFILE_NAME);
+        return Paths.get(PROFILES, ACTIVE_PROFILE_NAME);
     }
 
     public static Path pathDefaultProfile() {
-        return Paths.get(DEFAULT_PROFILE_NAME);
+        return Paths.get(PROFILES, DEFAULT_PROFILE_NAME);
     }
 
     public static Path profile(String name) {
-        return Paths.get(String.format(PROFILE_FORMAT, name));
+        return Paths.get(PROFILES, String.format(PROFILE_FORMAT, name));
     }
 
     public static String profilesDir() {
-        return System.getProperty("user.dir");
+        return Paths.get(PROFILES).toString();
     }
 
     public static Path profileDir(String name) {

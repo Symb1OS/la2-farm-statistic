@@ -105,7 +105,7 @@ public class Gui {
         csv.addActionListener(e -> {
             try {
                 manager.getExportService().saveCsv();
-                manager.showInfoDialog(MessageDialog.EXPORT_CSV);
+                manager.showInfoDialog(MessageDialog.exportCsv());
             } catch (IOException io) {
                 logger.error("", io);
                 manager.showErrorDialog(MessageDialog.NO_DATA);
