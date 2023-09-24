@@ -27,7 +27,7 @@ public class SaveAction implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         ResultView resultView = manager.getResultView();
 
-        String location = resultView.getLocationField().getText();
+        String location = ((String) resultView.getLocationField().getSelectedItem());
         Long adenaValue = StringUtils.defLongIfEmpty(resultView.getAdena().getText(), "0");
         Long expValue = StringUtils.defLongIfEmpty(resultView.getExp().getText(), "0");
         Long lCoinValue = StringUtils.defLongIfEmpty(resultView.getLCoin().getText().trim(), "0");

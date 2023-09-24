@@ -19,9 +19,13 @@ public class PathLoader {
     private static final String FARM_CSV = "farm.csv";
 
     private static final String FILE_CLASSES = "classes";
+
+    private static final String FILE_LOCATIONS = "locations";
+
     private static final String FILE_CONFIG = "config.json";
 
     private static final String FORMAT_LOOT = "%s__%s__%s.jpg";
+
     public static String lootPath(String profile, String location, Long timer, String date){
         return Paths.get(FARM, profile, String.format(FORMAT_LOOT, location, timer, date)).toString();
     }
@@ -56,6 +60,10 @@ public class PathLoader {
 
     public static Path classes() {
         return Paths.get(RESOURCES, FILE_CLASSES);
+    }
+
+    public static Path locations() {
+        return Paths.get(RESOURCES, FILE_LOCATIONS);
     }
 
     public static Path statsJPG() {

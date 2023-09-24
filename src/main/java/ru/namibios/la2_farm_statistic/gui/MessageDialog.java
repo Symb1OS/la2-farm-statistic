@@ -11,6 +11,8 @@ public class MessageDialog {
 
     public static final String EXPORT_CSV = "csv successful exported: %s";
 
+    public static final String EMPTY_LOCATION = "Empty location";
+
     public static String exportCsv() {
         return String.format(EXPORT_CSV, PathLoader.csvFarmPath(Config.instance().getProfile().getPropertyFileName()));
     }

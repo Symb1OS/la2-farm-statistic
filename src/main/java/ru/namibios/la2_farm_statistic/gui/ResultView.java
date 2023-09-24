@@ -12,7 +12,7 @@ public class ResultView {
 
     private final Manager manager;
 
-    JTextField locationField = new JTextField();
+    JComboBox<String> locationField = new JComboBox<>();
 
     JTextField exp = new JTextField();
 
@@ -35,10 +35,37 @@ public class ResultView {
         JLabel label = new JLabel(icon);
 
         Container container = new Container();
-        container.setLayout(new GridLayout(4,2));
+        container.setLayout(new GridLayout(5,2));
+
+        manager.getProfileService()
+                .loadLocations()
+                .forEach(locationField::addItem);
 
         container.add(new JLabel("Location: "));
         container.add(locationField);
+
+        JTextField addLocField = new JTextField();
+
+        JButton addLocation = new JButton("Add location");
+        addLocation.addActionListener(e -> {
+            String addedLoc = addLocField.getText();
+            if (addedLoc.isEmpty()) {
+                manager.showInfoDialog(MessageDialog.EMPTY_LOCATION);
+                return;
+            }
+
+            manager.getProfileService().saveLocation(addedLoc);
+            locationField.addItem(addedLoc);
+            addLocField.setText("");
+        });
+
+        Container addLocCon = new Container();
+        addLocCon.setLayout(new GridLayout(1,2));
+        addLocCon.add(addLocField);
+        addLocCon.add(addLocation);
+
+        container.add(new JLabel());
+        container.add(addLocCon);
 
         container.add(new JLabel("Exp: "));
         container.add(exp);

@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -68,6 +69,24 @@ public class ProfileService {
             logger.error("", e);
         }
         return null;
+    }
+
+    public List<String> loadLocations() {
+        try {
+            return Files.readAllLines(PathLoader.locations());
+        } catch (IOException e) {
+            logger.error("", e);
+        }
+        return null;
+    }
+
+    public void saveLocation(String location) {
+        logger.info("added location to file: {}", location);
+        try {
+            Files.writeString(PathLoader.locations(), "\n" + location, StandardOpenOption.APPEND);
+        } catch (Exception e) {
+            logger.error("", e);
+        }
     }
 
     public void removeProfile(Profile profile) {
