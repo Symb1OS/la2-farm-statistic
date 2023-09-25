@@ -70,7 +70,7 @@ public class ProfileView {
 
         contentPane.add(save);
 
-        frame.setBounds(new Rectangle(0,0,300,200));
+        frame.setBounds(new Rectangle(0,0,350,200));
 
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setAlwaysOnTop(true);
