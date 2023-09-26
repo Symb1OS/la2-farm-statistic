@@ -25,6 +25,8 @@ public class Manager {
 
     public final ProfileView profileView;
 
+    public final CompareView compareView;
+
     private final TaskService taskService;
 
     private final ProfileService profileService;
@@ -39,6 +41,7 @@ public class Manager {
         this.profileView = new ProfileView(this);
         this.configView = new ConfigView(this);
         this.screenView = new ScreenView(this);
+        this.compareView = new CompareView(this);
 
         this.taskService = new TaskService(this);
         this.profileService = new ProfileService();
@@ -79,6 +82,10 @@ public class Manager {
 
     public void showScreen() {
         screenView.show();
+    }
+
+    public void showCompare() {
+        compareView.show();
     }
 
     public void updateConfig() {

@@ -101,6 +101,11 @@ public class Gui {
 
         JMenu visualization = new JMenu("Visualization");
 
+        JMenuItem compare = new JMenuItem("Compare profiles");
+        compare.addActionListener(e -> {
+            manager.showCompare();
+        });
+
         JMenuItem csv = new JMenuItem("Export to csv");
         csv.addActionListener(e -> {
             try {
@@ -118,6 +123,7 @@ public class Gui {
         });
 
         visualization.add(csv);
+        visualization.add(compare);
         visualization.add(dataWrapper);
 
         menuBar.add(visualization);
