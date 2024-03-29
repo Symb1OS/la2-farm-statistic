@@ -3,6 +3,7 @@ package ru.namibios.la2_farm_statistic.gui;
 import lombok.Getter;
 import ru.namibios.la2_farm_statistic.Manager;
 import ru.namibios.la2_farm_statistic.PathLoader;
+import ru.namibios.la2_farm_statistic.dto.Gear;
 import ru.namibios.la2_farm_statistic.dto.Profile;
 
 import javax.swing.*;
@@ -43,6 +44,7 @@ public class ProfileView {
     private GearContainer cloak;
     private GearContainer weapon;
     private GearContainer sigil;
+    private GearContainer pendant;
 
     private GearContainer necklace;
     private GearContainer earring1;
@@ -95,7 +97,7 @@ public class ProfileView {
         JFrame frame = new JFrame();
 
         Container contentPane = frame.getContentPane();
-        contentPane.setLayout(new GridLayout(62,2));
+        contentPane.setLayout(new GridLayout(63,2));
 
         cbMode = new JComboBox<>();
 
@@ -156,102 +158,108 @@ public class ProfileView {
         mental = new JTextField(new NumberDocument(), String.valueOf(profile != null ? profile.getMental() : DEF), 0);
         contentPane.add(mental);
 
+        Gear gear = profile.getGear();
+
         contentPane.add(new JLabel("Head accessories 1:"));
-        headAccessories1 = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("head_accessories_1")));
+        headAccessories1 = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("head_accessories_1")), gear.getHeadAccessories1());
         contentPane.add(headAccessories1);
 
         contentPane.add(new JLabel("Head accessories 2:"));
-        headAccessories2 = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("head_accessories_2")));
+        headAccessories2 = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("head_accessories_2")), gear.getHeadAccessories2());
         contentPane.add(headAccessories2);
 
         contentPane.add(new JLabel("Helmet:"));
-        helmet = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("helmet")));
+        helmet = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("helmet")), gear.getHelmet());
         contentPane.add(helmet);
 
         contentPane.add(new JLabel("Chest:"));
-        chest = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("chest")));
+        chest = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("chest")), gear.getChest());
         contentPane.add(chest);
 
         contentPane.add(new JLabel("Legs:"));
-        legs = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("legs")));
+        legs = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("legs")), gear.getLegs());
         contentPane.add(legs);
 
         contentPane.add(new JLabel("Gloves:"));
-        gloves = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("gloves")));
+        gloves = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("gloves")), gear.getGloves());
         contentPane.add(gloves);
 
         contentPane.add(new JLabel("Boots:"));
-        boots = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("boots")));
+        boots = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("boots")), gear.getBoots());
         contentPane.add(boots);
 
         contentPane.add(new JLabel("Belt:"));
-        belt = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("belt")));
+        belt = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("belt")), gear.getBelt());
         contentPane.add(belt);
 
         contentPane.add(new JLabel("Cloak:"));
-        cloak = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("cloak")));
+        cloak = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("cloak")), gear.getCloak());
         contentPane.add(cloak);
 
         contentPane.add(new JLabel("Weapon:"));
-        weapon = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("weapon")));
+        weapon = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("weapon")), gear.getWeapon());
         contentPane.add(weapon);
 
         contentPane.add(new JLabel("Sigil:"));
-        sigil = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("sigil")));
+        sigil = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("sigil")), gear.getSigil());
         contentPane.add(sigil);
 
+        contentPane.add(new JLabel("Pendant:"));
+        pendant = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("pendant")), gear.getPendant());
+        contentPane.add(pendant);
+
         contentPane.add(new JLabel("Necklace:"));
-        necklace = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("necklace")));
+        necklace = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("necklace")), gear.getNecklace());
         contentPane.add(necklace);
 
         List<String> earring = manager.getProfileService().loadFile(PathLoader.gear("earring"));
 
         contentPane.add(new JLabel("Earring 1:"));
-        earring1 = new GearContainer(earring);
+        earring1 = new GearContainer(earring, gear.getEarring1());
         contentPane.add(earring1);
 
         contentPane.add(new JLabel("Earring 2:"));
-        earring2 = new GearContainer(earring);
+        earring2 = new GearContainer(earring, gear.getEarring2());
         contentPane.add(earring2);
 
         List<String> ring = manager.getProfileService().loadFile(PathLoader.gear("ring"));
 
         contentPane.add(new JLabel("Ring 1:"));
-        ring1 = new GearContainer(ring);
+        ring1 = new GearContainer(ring, gear.getRing1());
         contentPane.add(ring1);
 
         contentPane.add(new JLabel("Ring 2:"));
-        ring2 = new GearContainer(ring);
+        ring2 = new GearContainer(ring, gear.getRing2());
         contentPane.add(ring2);
 
         contentPane.add(new JLabel("Brooches"));
-        brooches = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("brooches")));
+        brooches = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("brooches")), gear.getBrooches());
         contentPane.add(brooches);
 
         List<String> jewel = manager.getProfileService().loadFile(PathLoader.gear("jewel"));
 
         contentPane.add(new JLabel("Jewel 1"));
-        jewel1 = new GearContainer(jewel);
+        jewel1 = new GearContainer(jewel, gear.getJewel1());
         contentPane.add(jewel1);
 
         contentPane.add(new JLabel("Jewel 2"));
-        jewel2 = new GearContainer(jewel);
+        jewel2 = new GearContainer(jewel, gear.getJewel2());
         contentPane.add(jewel2);
 
         contentPane.add(new JLabel("Jewel 3"));
-        jewel3 = new GearContainer(jewel);
+        jewel3 = new GearContainer(jewel, gear.getJewel3());
         contentPane.add(jewel3);
 
         contentPane.add(new JLabel("Jewel 4"));
-        jewel4 = new GearContainer(jewel);
+        jewel4 = new GearContainer(jewel, gear.getJewel4());
         contentPane.add(jewel4);
 
         contentPane.add(new JLabel("Jewel 5"));
-        jewel5 = new GearContainer(jewel);
+        jewel5 = new GearContainer(jewel, gear.getJewel5());
         contentPane.add(jewel5);
 
         contentPane.add(new JLabel("Jewel 6"));
-        jewel6 = new GearContainer(jewel);
+        jewel6 = new GearContainer(jewel, gear.getJewel6());
         contentPane.add(jewel6);
 
         contentPane.add(new JLabel("Talisman bracelet"));
@@ -285,81 +293,81 @@ public class ProfileView {
         contentPane.add(talisman6);
 
         contentPane.add(new JLabel("Agathion bracelet"));
-        braceletAgathions = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("bracelet_agathions")));
+        braceletAgathions = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("bracelet_agathions")), gear.getBraceletAgathions());
         contentPane.add(braceletAgathions);
 
         List<String> agathion = manager.getProfileService().loadFile(PathLoader.gear("agathion"));
 
         contentPane.add(new JLabel("Agathion 1"));
-        agathion1 = new GearContainer(agathion);
+        agathion1 = new GearContainer(agathion, gear.getAgathion1());
         contentPane.add(agathion1);
 
         contentPane.add(new JLabel("Agathion 2"));
-        agathion2 = new GearContainer(agathion);
+        agathion2 = new GearContainer(agathion, gear.getAgathion2());
         contentPane.add(agathion2);
 
         contentPane.add(new JLabel("Agathion 3"));
-        agathion3 = new GearContainer(agathion);
+        agathion3 = new GearContainer(agathion, gear.getAgathion3());
         contentPane.add(agathion3);
 
         contentPane.add(new JLabel("Agathion 4"));
-        agathion4 = new GearContainer(agathion);
+        agathion4 = new GearContainer(agathion, gear.getAgathion4());
         contentPane.add(agathion4);
 
         contentPane.add(new JLabel("Agathion 5"));
-        agathion5 = new GearContainer(agathion);
+        agathion5 = new GearContainer(agathion, gear.getAgathion5());
         contentPane.add(agathion5);
 
         List<String> dye = manager.getProfileService().loadFile(PathLoader.gear("dye"));
 
         contentPane.add(new JLabel("Dye 1"));
-        dye1 = new GearContainer(dye);
+        dye1 = new GearContainer(dye, gear.getDye1());
         contentPane.add(dye1);
 
         contentPane.add(new JLabel("Dye 2"));
-        dye2 = new GearContainer(dye);
+        dye2 = new GearContainer(dye, gear.getDye2());
         contentPane.add(dye2);
 
         contentPane.add(new JLabel("Dye 3"));
-        dye3 = new GearContainer(dye);
+        dye3 = new GearContainer(dye, gear.getDye3());
         contentPane.add(dye3);
 
         contentPane.add(new JLabel("Dye 4"));
-        dye4 = new GearContainer(dye);
+        dye4 = new GearContainer(dye, gear.getDye4());
         contentPane.add(dye4);
 
         List<String> doll = manager.getProfileService().loadFile(PathLoader.gear("doll"));
 
         contentPane.add(new JLabel("Doll 1"));
-        doll1 = new GearContainer(doll);
+        doll1 = new GearContainer(doll, gear.getDoll1());
         contentPane.add(doll1);
 
         contentPane.add(new JLabel("Doll 2"));
-        doll2 = new GearContainer(doll);
+        doll2 = new GearContainer(doll, gear.getDoll2());
         contentPane.add(doll2);
 
         contentPane.add(new JLabel("Doll 3"));
-        doll3 = new GearContainer(doll);
+        doll3 = new GearContainer(doll, gear.getDoll3());
         contentPane.add(doll3);
 
         contentPane.add(new JLabel("Doll 4"));
-        doll4 = new GearContainer(doll);
+        doll4 = new GearContainer(doll, gear.getDoll4());
         contentPane.add(doll4);
 
         contentPane.add(new JLabel("Doll 5"));
-        doll5 = new GearContainer(doll);
+        doll5 = new GearContainer(doll, gear.getDoll5());
         contentPane.add(doll5);
 
         contentPane.add(new JLabel("Doll 6"));
-        doll6 = new GearContainer(doll);
+        doll6 = new GearContainer(doll, gear.getDoll6());
         contentPane.add(doll6);
 
         contentPane.add(new JLabel("Doll 7"));
-        doll7 = new GearContainer(doll);
+        doll7 = new GearContainer(doll, gear.getDoll7());
         contentPane.add(doll7);
 
         contentPane.add(new JLabel("Doll 8"));
-        doll8 = new GearContainer(doll);
+        doll8 = new GearContainer(doll, gear.getDoll8());
         contentPane.add(doll8);
 
         JButton delete = new JButton("Delete");

@@ -2,7 +2,10 @@ package ru.namibios.la2_farm_statistic.gui;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.namibios.la2_farm_statistic.GearMapper;
 import ru.namibios.la2_farm_statistic.Manager;
+import ru.namibios.la2_farm_statistic.dto.Gear;
+import ru.namibios.la2_farm_statistic.dto.GearItem;
 import ru.namibios.la2_farm_statistic.dto.Profile;
 
 import javax.swing.*;
@@ -57,6 +60,9 @@ public class ProfileAction implements ActionListener {
         profile.setIntelligence(intValue(profileView.getIntelligence()));
         profile.setWit(intValue(profileView.getWit()));
         profile.setMental(intValue(profileView.getMental()));
+
+        Gear gear = new GearMapper().map(profileView);
+        profile.setGear(gear);
 
         manager.getProfileService().saveProfile(profile);
         manager.updateGui();
