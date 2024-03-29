@@ -15,29 +15,27 @@ public class ProfileAction implements ActionListener {
 
     private final JFrame frame;
     private final Manager manager;
-    private final JTextField profileNameF;
-    private final JTextField lvlF;
-    private final JTextField pAtkF;
-    private final JTextField pDefF;
-    private final JTextField mAtkF;
-    private final JTextField mDefF;
-    private final JComboBox<String> cbMode;
+    private final ProfileView profileView;
 
-    public ProfileAction(JFrame frame, Manager manager, JTextField profileNameF, JTextField lvlF, JTextField pAtkF, JTextField pDefF, JTextField mAtkF, JTextField mDefF, JComboBox<String> cbMode) {
+    public ProfileAction(JFrame frame, Manager manager, ProfileView profileView) {
         this.frame = frame;
         this.manager = manager;
-        this.profileNameF = profileNameF;
-        this.lvlF = lvlF;
-        this.pAtkF = pAtkF;
-        this.pDefF = pDefF;
-        this.mAtkF = mAtkF;
-        this.mDefF = mDefF;
-        this.cbMode = cbMode;
+        this.profileView = profileView;
+
+        frame.dispose();
+    }
+
+    private Integer intValue(JTextField field) {
+        if (field != null) {
+            String text = field.getText();
+            return !text.isEmpty() ? Integer.parseInt(field.getText()) : 0;
+        }
+        return null;
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        String profileName = profileNameF.getText();
+        String profileName = profileView.getProfileNameF().getText();
         if (profileName.isEmpty()) {
             logger.info("Enter profile name");
             manager.showErrorDialog(MessageDialog.ENTER_PROFILE_NAME);
@@ -46,12 +44,19 @@ public class ProfileAction implements ActionListener {
 
         Profile profile = new Profile();
         profile.setPropertyFileName(profileName);
-        profile.setProfession((String) cbMode.getSelectedItem());
-        profile.setLvl(Integer.valueOf(lvlF.getText()));
-        profile.setPAtk(Integer.valueOf(pAtkF.getText()));
-        profile.setMAtk(Integer.valueOf(mAtkF.getText()));
-        profile.setPDef(Integer.valueOf(pDefF.getText()));
-        profile.setMDef(Integer.valueOf(mDefF.getText()));
+        profile.setProfession((String) profileView.getCbMode().getSelectedItem());
+        profile.setLvl(intValue(profileView.getLvlF()));
+        profile.setPAtk(intValue(profileView.getPAtkF()));
+        profile.setMAtk(intValue(profileView.getMAtkF()));
+        profile.setPDef(intValue(profileView.getPDefF()));
+        profile.setMDef(intValue(profileView.getMDefF()));
+
+        profile.setStrength(intValue(profileView.getStrength()));
+        profile.setDexterity(intValue(profileView.getDexterity()));
+        profile.setConstitution(intValue(profileView.getConstitution()));
+        profile.setIntelligence(intValue(profileView.getIntelligence()));
+        profile.setWit(intValue(profileView.getWit()));
+        profile.setMental(intValue(profileView.getMental()));
 
         manager.getProfileService().saveProfile(profile);
         manager.updateGui();
