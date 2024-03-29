@@ -2,7 +2,6 @@ package ru.namibios.la2_farm_statistic.gui;
 
 import lombok.Getter;
 import ru.namibios.la2_farm_statistic.dto.GearItem;
-import ru.namibios.la2_farm_statistic.dto.Profile;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,10 +12,6 @@ public class GearContainer extends Container {
 
     private final JComboBox<String> gearName;
     private final JTextField gearEnchant;
-
-    public GearContainer(List<String> list) {
-        this(list, null);
-    }
 
     public GearContainer(List<String> list, GearItem gearItem) {
 

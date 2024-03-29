@@ -13,13 +13,12 @@ import java.util.List;
 @Getter
 public class ProfileView {
 
-    private static final String DEF_LVL = "1";
-
     private static final String DEF = "0";
 
     private final Manager manager;
+
     private JTextField profileNameF;
-    private JComboBox<String> cbMode;
+    private JComboBox<String> cbProfession;
     private JTextField lvlF;
     private JTextField pAtkF;
     private JTextField mAtkF;
@@ -99,12 +98,11 @@ public class ProfileView {
         Container contentPane = frame.getContentPane();
         contentPane.setLayout(new GridLayout(63,2));
 
-        cbMode = new JComboBox<>();
-
-        manager.getProfileService().loadClasses().stream().sorted().forEach(cbMode::addItem);
+        String[] mode = manager.getProfileService().loadClasses().stream().sorted().toArray(String[]::new);
+        cbProfession = new JComboBox<>(mode);
 
         if (profile != null) {
-            cbMode.setSelectedItem(profile.getProfession());
+            cbProfession.setSelectedItem(profile.getProfession());
         }
 
         contentPane.add(new JLabel("Profile name:"));
@@ -112,10 +110,10 @@ public class ProfileView {
         contentPane.add(profileNameF);
 
         contentPane.add(new JLabel("Profession:"));
-        contentPane.add(cbMode);
+        contentPane.add(cbProfession);
 
         contentPane.add(new JLabel("Lvl:"));
-        lvlF = new JTextField(new NumberDocument(), String.valueOf(profile != null ? profile.getLvl() : DEF_LVL), 0);
+        lvlF = new JTextField(new NumberDocument(), String.valueOf(profile != null ? profile.getLvl() : DEF), 0);
         contentPane.add(lvlF);
 
         contentPane.add(new JLabel("P.Atk:"));
@@ -158,7 +156,9 @@ public class ProfileView {
         mental = new JTextField(new NumberDocument(), String.valueOf(profile != null ? profile.getMental() : DEF), 0);
         contentPane.add(mental);
 
-        Gear gear = profile.getGear();
+        Gear gear = profile != null
+                ? profile.getGear()
+                : new Gear();
 
         contentPane.add(new JLabel("Head accessories 1:"));
         headAccessories1 = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("head_accessories_1")), gear.getHeadAccessories1());
@@ -263,33 +263,33 @@ public class ProfileView {
         contentPane.add(jewel6);
 
         contentPane.add(new JLabel("Talisman bracelet"));
-        braceletTalisman = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("bracelet_talisman")));
+        braceletTalisman = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("bracelet_talisman")), gear.getBraceletTalisman());
         contentPane.add(braceletTalisman);
 
         List<String> talisman = manager.getProfileService().loadFile(PathLoader.gear("talisman"));
 
         contentPane.add(new JLabel("Talisman 1"));
-        talisman1 = new GearContainer(talisman);
+        talisman1 = new GearContainer(talisman, gear.getTalisman1());
         contentPane.add(talisman1);
 
         contentPane.add(new JLabel("Talisman 2"));
-        talisman2 = new GearContainer(talisman);
+        talisman2 = new GearContainer(talisman, gear.getTalisman2());
         contentPane.add(talisman2);
 
         contentPane.add(new JLabel("Talisman 3"));
-        talisman3 = new GearContainer(talisman);
+        talisman3 = new GearContainer(talisman, gear.getTalisman3());
         contentPane.add(talisman3);
 
         contentPane.add(new JLabel("Talisman 4"));
-        talisman4 = new GearContainer(talisman);
+        talisman4 = new GearContainer(talisman, gear.getTalisman4());
         contentPane.add(talisman4);
 
         contentPane.add(new JLabel("Talisman 5"));
-        talisman5 = new GearContainer(talisman);
+        talisman5 = new GearContainer(talisman, gear.getTalisman5());
         contentPane.add(talisman5);
 
         contentPane.add(new JLabel("Talisman 6"));
-        talisman6 = new GearContainer(talisman);
+        talisman6 = new GearContainer(talisman, gear.getTalisman6());
         contentPane.add(talisman6);
 
         contentPane.add(new JLabel("Agathion bracelet"));

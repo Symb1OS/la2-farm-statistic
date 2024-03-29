@@ -1,4 +1,4 @@
-package ru.namibios.la2_farm_statistic;
+package ru.namibios.la2_farm_statistic.mapper;
 
 import ru.namibios.la2_farm_statistic.dto.Gear;
 import ru.namibios.la2_farm_statistic.dto.GearItem;

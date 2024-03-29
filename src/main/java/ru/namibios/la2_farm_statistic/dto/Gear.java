@@ -18,7 +18,6 @@ public class Gear {
     private GearItem sigil;
     private GearItem pendant;
 
-
     private GearItem necklace;
     private GearItem earring1;
     private GearItem earring2;
