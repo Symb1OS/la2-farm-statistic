@@ -26,6 +26,8 @@ public class PathLoader {
 
     private static final String FORMAT_LOOT = "%s__%s__%s.jpg";
 
+    private static final String GEAR = "gear";
+
     public static String lootPath(String profile, String location, Long timer, String date){
         return Paths.get(FARM, profile, String.format(FORMAT_LOOT, location, timer, date)).toString();
     }
@@ -64,6 +66,10 @@ public class PathLoader {
 
     public static Path locations() {
         return Paths.get(RESOURCES, FILE_LOCATIONS);
+    }
+
+    public static Path gear(String name) {
+        return Paths.get(RESOURCES, GEAR,  name);
     }
 
     public static Path statsJPG() {

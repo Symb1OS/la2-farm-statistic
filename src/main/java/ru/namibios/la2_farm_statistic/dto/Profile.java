@@ -19,10 +19,20 @@ public class Profile {
 
     private String profession;
     private Integer lvl;
+
     private Integer pAtk;
     private Integer mAtk;
     private Integer pDef;
     private Integer mDef;
+
+    private Integer strength;
+    private Integer dexterity;
+    private Integer intelligence;
+    private Integer constitution;
+    private Integer wit;
+    private Integer mental;
+
+    private Gear gear;
 
     @JsonIgnore
     public boolean isDefault() {

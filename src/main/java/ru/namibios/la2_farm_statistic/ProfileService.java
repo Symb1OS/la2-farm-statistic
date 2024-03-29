@@ -62,6 +62,16 @@ public class ProfileService {
                 .collect(Collectors.toList());
     }
 
+
+    public List<String> loadFile(Path path) {
+        try {
+            return Files.readAllLines(path);
+        } catch (IOException e) {
+            logger.error("", e);
+        }
+        return null;
+    }
+
     public List<String> loadClasses() {
         try {
             return Files.readAllLines(PathLoader.classes());
