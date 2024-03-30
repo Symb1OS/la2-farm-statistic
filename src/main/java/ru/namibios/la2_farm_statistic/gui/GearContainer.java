@@ -24,6 +24,7 @@ public class GearContainer extends Container {
         constraints.gridy = 0;
         constraints.gridx = 0;
 
+        list.add("");
         gearName = new JComboBox<>(list.stream().sorted().toArray(String[]::new));
         gearName.setMinimumSize(new Dimension(137, 25));
         gearName.setMaximumSize(new Dimension(137, 25));

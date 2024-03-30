@@ -2,6 +2,7 @@ package ru.namibios.la2_farm_statistic.gui;
 
 import lombok.Getter;
 import ru.namibios.la2_farm_statistic.Manager;
+import ru.namibios.la2_farm_statistic.PathLoader;
 import ru.namibios.la2_farm_statistic.objects.Screen;
 
 import javax.swing.*;
@@ -38,7 +39,7 @@ public class ResultView {
         container.setLayout(new GridLayout(5,2));
 
         manager.getProfileService()
-                .loadLocations()
+                .loadFile(PathLoader.locations())
                 .forEach(locationField::addItem);
 
         container.add(new JLabel("Location: "));

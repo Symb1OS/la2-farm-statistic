@@ -100,7 +100,7 @@ public class ProfileView {
 
         cbProfession = new JComboBox<>(
                 manager.getProfileService()
-                .loadClasses()
+                .loadFile(PathLoader.classes())
                 .stream()
                 .sorted()
                 .toArray(String[]::new));
@@ -383,62 +383,63 @@ public class ProfileView {
             mental.setText(String.valueOf(profile.getMental()));
 
             gear = profile.getGear();
+            if (gear != null) {
+                headAccessories1.setGearItem(gear.getHeadAccessories1());
+                headAccessories2.setGearItem(gear.getHeadAccessories2());
+                helmet.setGearItem(gear.getHelmet());
+                chest.setGearItem(gear.getChest());
+                legs.setGearItem(gear.getLegs());
+                gloves.setGearItem(gear.getGloves());
+                boots.setGearItem(gear.getBoots());
+                belt.setGearItem(gear.getBelt());
+                cloak.setGearItem(gear.getCloak());
+                weapon.setGearItem(gear.getWeapon());
+                sigil.setGearItem(gear.getSigil());
+                pendant.setGearItem(gear.getPendant());
 
-            headAccessories1.setGearItem(gear.getHeadAccessories1());
-            headAccessories2.setGearItem(gear.getHeadAccessories2());
-            helmet.setGearItem(gear.getHelmet());
-            chest.setGearItem(gear.getChest());
-            legs.setGearItem(gear.getLegs());
-            gloves.setGearItem(gear.getGloves());
-            boots.setGearItem(gear.getBoots());
-            belt.setGearItem(gear.getBelt());
-            cloak.setGearItem(gear.getCloak());
-            weapon.setGearItem(gear.getWeapon());
-            sigil.setGearItem(gear.getSigil());
-            pendant.setGearItem(gear.getPendant());
+                necklace.setGearItem(gear.getNecklace());
+                ring1.setGearItem(gear.getRing1());
+                ring2.setGearItem(gear.getRing2());
+                earring1.setGearItem(gear.getEarring1());
+                earring2.setGearItem(gear.getEarring2());
 
-            necklace.setGearItem(gear.getNecklace());
-            ring1.setGearItem(gear.getRing1());
-            ring2.setGearItem(gear.getRing2());
-            earring1.setGearItem(gear.getEarring1());
-            earring2.setGearItem(gear.getEarring2());
+                brooches.setGearItem(gear.getBrooches());
+                jewel1.setGearItem(gear.getJewel1());
+                jewel2.setGearItem(gear.getJewel2());
+                jewel3.setGearItem(gear.getJewel3());
+                jewel4.setGearItem(gear.getJewel4());
+                jewel5.setGearItem(gear.getJewel5());
+                jewel6.setGearItem(gear.getJewel6());
 
-            brooches.setGearItem(gear.getBrooches());
-            jewel1.setGearItem(gear.getJewel1());
-            jewel2.setGearItem(gear.getJewel2());
-            jewel3.setGearItem(gear.getJewel3());
-            jewel4.setGearItem(gear.getJewel4());
-            jewel5.setGearItem(gear.getJewel5());
-            jewel6.setGearItem(gear.getJewel6());
+                braceletTalisman.setGearItem(gear.getBraceletTalisman());
+                talisman1.setGearItem(gear.getTalisman1());
+                talisman2.setGearItem(gear.getTalisman2());
+                talisman3.setGearItem(gear.getTalisman3());
+                talisman4.setGearItem(gear.getTalisman4());
+                talisman5.setGearItem(gear.getTalisman5());
+                talisman6.setGearItem(gear.getTalisman6());
 
-            braceletTalisman.setGearItem(gear.getBraceletTalisman());
-            talisman1.setGearItem(gear.getTalisman1());
-            talisman2.setGearItem(gear.getTalisman2());
-            talisman3.setGearItem(gear.getTalisman3());
-            talisman4.setGearItem(gear.getTalisman4());
-            talisman5.setGearItem(gear.getTalisman5());
-            talisman6.setGearItem(gear.getTalisman6());
+                braceletAgathions.setGearItem(gear.getBraceletAgathions());
+                agathion1.setGearItem(gear.getAgathion1());
+                agathion2.setGearItem(gear.getAgathion2());
+                agathion3.setGearItem(gear.getAgathion3());
+                agathion4.setGearItem(gear.getAgathion4());
+                agathion5.setGearItem(gear.getAgathion5());
 
-            braceletAgathions.setGearItem(gear.getBraceletAgathions());
-            agathion1.setGearItem(gear.getAgathion1());
-            agathion2.setGearItem(gear.getAgathion2());
-            agathion3.setGearItem(gear.getAgathion3());
-            agathion4.setGearItem(gear.getAgathion4());
-            agathion5.setGearItem(gear.getAgathion5());
+                dye1.setGearItem(gear.getDye1());
+                dye2.setGearItem(gear.getDye2());
+                dye3.setGearItem(gear.getDye3());
+                dye4.setGearItem(gear.getDye4());
 
-            dye1.setGearItem(gear.getDye1());
-            dye2.setGearItem(gear.getDye2());
-            dye3.setGearItem(gear.getDye3());
-            dye4.setGearItem(gear.getDye4());
-
-            doll1.setGearItem(gear.getDoll1());
-            doll2.setGearItem(gear.getDoll2());
-            doll3.setGearItem(gear.getDoll3());
-            doll4.setGearItem(gear.getDoll4());
-            doll5.setGearItem(gear.getDoll5());
-            doll6.setGearItem(gear.getDoll6());
-            doll7.setGearItem(gear.getDoll7());
-            doll8.setGearItem(gear.getDoll8());
+                doll1.setGearItem(gear.getDoll1());
+                doll2.setGearItem(gear.getDoll2());
+                doll3.setGearItem(gear.getDoll3());
+                doll4.setGearItem(gear.getDoll4());
+                doll5.setGearItem(gear.getDoll5());
+                doll6.setGearItem(gear.getDoll6());
+                doll7.setGearItem(gear.getDoll7());
+                doll8.setGearItem(gear.getDoll8());
+            }
         }
 
         JButton delete = new JButton("Delete");
