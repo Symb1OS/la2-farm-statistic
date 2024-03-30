@@ -13,7 +13,7 @@ public class GearContainer extends Container {
     private final JComboBox<String> gearName;
     private final JTextField gearEnchant;
 
-    public GearContainer(List<String> list, GearItem gearItem) {
+    public GearContainer(List<String> list) {
 
         this.setLayout(new GridBagLayout());
 
@@ -24,7 +24,7 @@ public class GearContainer extends Container {
         constraints.gridy = 0;
         constraints.gridx = 0;
 
-        gearName = new JComboBox<>(list.toArray(String[]::new));
+        gearName = new JComboBox<>(list.stream().sorted().toArray(String[]::new));
         gearName.setMinimumSize(new Dimension(137, 25));
         gearName.setMaximumSize(new Dimension(137, 25));
         add(gearName, constraints);
@@ -36,7 +36,9 @@ public class GearContainer extends Container {
         gearEnchant.setDocument(new NumberDocument());
 
         add(gearEnchant, constraints);
+    }
 
+    public void setGearItem(GearItem gearItem) {
         if (gearItem != null) {
             gearName.setSelectedItem(gearItem.getName());
             gearEnchant.setText(String.valueOf(gearItem.getEnchant()));

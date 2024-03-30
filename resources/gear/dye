@@ -1,6 +1,7 @@
 
-STR(+5)
-DEX(+5)
-CON(+5)
-WIT(+5)
-DEX(+5)
+STR
+INT
+DEX
+WIT
+CON
+MEN

@@ -19,7 +19,6 @@ public class ProfileAction implements ActionListener {
     private final ProfileView profileView;
     private final ProfileMapper profileMapper = new ProfileMapper();
 
-
     public ProfileAction(JFrame frame, Manager manager, ProfileView profileView) {
         this.frame = frame;
         this.manager = manager;
@@ -30,7 +29,7 @@ public class ProfileAction implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        String profileName = profileView.getProfileNameF().getText();
+        String profileName = profileView.getProfileNameF().getText().trim();
         if (profileName.isEmpty()) {
             logger.info("Enter profile name");
             manager.showErrorDialog(MessageDialog.ENTER_PROFILE_NAME);
