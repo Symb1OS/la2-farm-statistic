@@ -6,7 +6,7 @@
 
     <groupId>ru.namibios</groupId>
     <artifactId>la2-farm-statistic</artifactId>
-    <version>0.1</version>
+    <version>0.2</version>
 
     <dependencies>
         <dependency>
