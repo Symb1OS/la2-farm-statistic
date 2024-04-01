@@ -14,7 +14,7 @@ jobs:
       - name: Rights
         run: chmod a+x mvnw
       - name: Build application
-        run: export JAVA_HOME=/./mvnw -Dmaven.test.skip=true clean package
+        run: ./mvnw -Dmaven.test.skip=true clean package
       - name: Copy build
         run: |
           cp target/la2-farm-statistic.zip ~/docker-volume/prod/fishing-resources/la2-farm-statistic.zip
