@@ -4,19 +4,9 @@ import ru.namibios.la2_farm_statistic.dto.Gear;
 import ru.namibios.la2_farm_statistic.dto.Profile;
 import ru.namibios.la2_farm_statistic.gui.ProfileView;
 
-import javax.swing.*;
-
-public class ProfileMapper {
+public class ProfileMapper extends Mapper {
 
     private final GearMapper gearMapper = new GearMapper();
-
-    private Integer intValue(JTextField field) {
-        if (field != null) {
-            String text = field.getText();
-            return !text.isEmpty() ? Integer.parseInt(field.getText()) : 0;
-        }
-        return null;
-    }
 
     public Profile map(ProfileView profileView) {
 

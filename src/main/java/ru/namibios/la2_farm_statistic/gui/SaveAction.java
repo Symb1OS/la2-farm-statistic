@@ -33,7 +33,10 @@ public class SaveAction implements ActionListener {
         Long lCoinValue = StringUtils.defLongIfEmpty(resultView.getLCoin().getText().trim(), "0");
 
         manager.getExportService().saveLoot(screen, location);
-        manager.getExportService().saveSession(new FarmSession(Config.instance().getProfile(), new Loot(location, expValue, adenaValue, lCoinValue)));
+        manager.getExportService().saveSession(
+                new FarmSession(
+                        Config.instance().getProfile(),
+                        new Loot(location, expValue, adenaValue, lCoinValue)));
 
         frame.dispose();
     }

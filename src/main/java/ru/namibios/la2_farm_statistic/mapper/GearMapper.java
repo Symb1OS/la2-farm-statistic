@@ -5,11 +5,14 @@ import ru.namibios.la2_farm_statistic.dto.GearItem;
 import ru.namibios.la2_farm_statistic.gui.GearContainer;
 import ru.namibios.la2_farm_statistic.gui.ProfileView;
 
-public class GearMapper {
+public class GearMapper extends Mapper {
 
     private GearItem convert(GearContainer gearContainer) {
 
-        String selectedItem = (String) gearContainer.getGearName().getSelectedItem();
+        String selectedItem = (String) gearContainer
+                .getGearName()
+                .getSelectedItem();
+
         if (selectedItem.isEmpty()) {
             return null;
         }
