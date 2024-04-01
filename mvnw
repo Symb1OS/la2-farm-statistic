@@ -24,6 +24,7 @@
 # Required ENV vars:
 # ------------------
 #   JAVA_HOME - location of a JDK home dir
+export JAVA_HOME=/usr/lib/jvm/jdk-21
 #
 # Optional ENV vars
 # -----------------
