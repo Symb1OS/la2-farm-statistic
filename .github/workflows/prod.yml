@@ -9,6 +9,8 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v3
+      - name: Rights
+        run: chmod a+x mvnw
       - name: Build application
         run: ./mvnw -Dmaven.test.skip=true clean package
       - name: Copy build
