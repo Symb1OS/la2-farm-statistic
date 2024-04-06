@@ -5,6 +5,8 @@ import ru.namibios.la2_farm_statistic.dto.GearItem;
 import ru.namibios.la2_farm_statistic.gui.GearContainer;
 import ru.namibios.la2_farm_statistic.gui.ProfileView;
 
+import java.util.List;
+
 public class GearMapper extends Mapper {
 
     private GearItem convert(GearContainer gearContainer) {
@@ -55,41 +57,35 @@ public class GearMapper extends Mapper {
         gear.setRing2(convert(profileView.getRing2()));
 
         gear.setBrooches(convert(profileView.getBrooches()));
-        gear.setJewel1(convert(profileView.getJewel1()));
-        gear.setJewel2(convert(profileView.getJewel2()));
-        gear.setJewel3(convert(profileView.getJewel3()));
-        gear.setJewel4(convert(profileView.getJewel4()));
-        gear.setJewel5(convert(profileView.getJewel5()));
-        gear.setJewel6(convert(profileView.getJewel6()));
+
+        List<GearContainer> viewJewels = profileView.getJewels();
+        for (GearContainer viewJewel : viewJewels) {
+            gear.getJewels().add(convert(viewJewel));
+        }
 
         gear.setBraceletTalisman(convert(profileView.getBraceletTalisman()));
-        gear.setTalisman1(convert(profileView.getTalisman1()));
-        gear.setTalisman2(convert(profileView.getTalisman2()));
-        gear.setTalisman3(convert(profileView.getTalisman3()));
-        gear.setTalisman4(convert(profileView.getTalisman4()));
-        gear.setTalisman5(convert(profileView.getTalisman5()));
-        gear.setTalisman6(convert(profileView.getTalisman6()));
+
+        List<GearContainer> viewTalismans = profileView.getTalismans();
+        for (GearContainer viewTalisman : viewTalismans) {
+            gear.getTalismans().add(convert(viewTalisman));
+        }
 
         gear.setBraceletAgathions(convert(profileView.getBraceletAgathions()));
-        gear.setAgathion1(convert(profileView.getAgathion1()));
-        gear.setAgathion2(convert(profileView.getAgathion2()));
-        gear.setAgathion3(convert(profileView.getAgathion3()));
-        gear.setAgathion4(convert(profileView.getAgathion4()));
-        gear.setAgathion5(convert(profileView.getAgathion5()));
 
-        gear.setDye1(convert(profileView.getDye1()));
-        gear.setDye2(convert(profileView.getDye2()));
-        gear.setDye3(convert(profileView.getDye3()));
-        gear.setDye4(convert(profileView.getDye4()));
+        List<GearContainer> viewAgathions = profileView.getAgathions();
+        for (GearContainer viewAgathion : viewAgathions) {
+            gear.getAgathions().add(convert(viewAgathion));
+        }
 
-        gear.setDoll1(convert(profileView.getDoll1()));
-        gear.setDoll2(convert(profileView.getDoll2()));
-        gear.setDoll3(convert(profileView.getDoll3()));
-        gear.setDoll4(convert(profileView.getDoll4()));
-        gear.setDoll5(convert(profileView.getDoll5()));
-        gear.setDoll6(convert(profileView.getDoll6()));
-        gear.setDoll7(convert(profileView.getDoll7()));
-        gear.setDoll8(convert(profileView.getDoll8()));
+        List<GearContainer> viewDyes = profileView.getDyes();
+        for (GearContainer viewDye : viewDyes) {
+            gear.getDyes().add(convert(viewDye));
+        }
+
+        List<GearContainer> viewDolls = profileView.getDolls();
+        for (GearContainer viewDoll : viewDolls) {
+            gear.getDolls().add(convert(viewDoll));
+        }
 
         return gear;
     }

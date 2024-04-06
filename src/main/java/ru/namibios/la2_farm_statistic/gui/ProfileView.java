@@ -4,16 +4,23 @@ import lombok.Getter;
 import ru.namibios.la2_farm_statistic.Manager;
 import ru.namibios.la2_farm_statistic.PathLoader;
 import ru.namibios.la2_farm_statistic.dto.Gear;
+import ru.namibios.la2_farm_statistic.dto.GearItem;
 import ru.namibios.la2_farm_statistic.dto.Profile;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 public class ProfileView {
 
     private static final String DEF = "0";
+
+    private static final int UI_DYES = 4;
+    private static final int UI_AGATHIONS = 5;
+    private static final int UI_JEWELS = 6;
+    private static final int UI_TALISMANS = 6;
 
     private final Manager manager;
 
@@ -52,41 +59,14 @@ public class ProfileView {
     private GearContainer ring2;
 
     private GearContainer brooches;
-    private GearContainer jewel1;
-    private GearContainer jewel2;
-    private GearContainer jewel3;
-    private GearContainer jewel4;
-    private GearContainer jewel5;
-    private GearContainer jewel6;
-
-    private GearContainer braceletTalisman;
-    private GearContainer talisman1;
-    private GearContainer talisman2;
-    private GearContainer talisman3;
-    private GearContainer talisman4;
-    private GearContainer talisman5;
-    private GearContainer talisman6;
-
     private GearContainer braceletAgathions;
-    private GearContainer agathion1;
-    private GearContainer agathion2;
-    private GearContainer agathion3;
-    private GearContainer agathion4;
-    private GearContainer agathion5;
+    private GearContainer braceletTalisman;
 
-    private GearContainer dye1;
-    private GearContainer dye2;
-    private GearContainer dye3;
-    private GearContainer dye4;
-
-    private GearContainer doll1;
-    private GearContainer doll2;
-    private GearContainer doll3;
-    private GearContainer doll4;
-    private GearContainer doll5;
-    private GearContainer doll6;
-    private GearContainer doll7;
-    private GearContainer doll8;
+    private List<GearContainer> jewels;
+    private List<GearContainer> talismans;
+    private List<GearContainer> agathions;
+    private List<GearContainer> dyes;
+    private List<GearContainer> dolls;
 
     public ProfileView(Manager manager) {
         this.manager = manager;
@@ -96,7 +76,7 @@ public class ProfileView {
         JFrame frame = new JFrame();
 
         Container contentPane = frame.getContentPane();
-        contentPane.setLayout(new GridLayout(63,2));
+        contentPane.setLayout(new GridLayout(65,2));
 
         cbProfession = new JComboBox<>(
                 manager.getProfileService()
@@ -155,8 +135,6 @@ public class ProfileView {
         contentPane.add(new JLabel("MEN:"));
         mental = new JTextField(new NumberDocument(), DEF,0);
         contentPane.add(mental);
-
-        Gear gear = new Gear();
 
         contentPane.add(new JLabel("Head accessories 1:"));
         headAccessories1 = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("head_accessories_1")));
@@ -236,29 +214,8 @@ public class ProfileView {
 
         List<String> jewel = manager.getProfileService().loadFile(PathLoader.gear("jewel"));
 
-        contentPane.add(new JLabel("Jewel 1"));
-        jewel1 = new GearContainer(jewel);
-        contentPane.add(jewel1);
-
-        contentPane.add(new JLabel("Jewel 2"));
-        jewel2 = new GearContainer(jewel);
-        contentPane.add(jewel2);
-
-        contentPane.add(new JLabel("Jewel 3"));
-        jewel3 = new GearContainer(jewel);
-        contentPane.add(jewel3);
-
-        contentPane.add(new JLabel("Jewel 4"));
-        jewel4 = new GearContainer(jewel);
-        contentPane.add(jewel4);
-
-        contentPane.add(new JLabel("Jewel 5"));
-        jewel5 = new GearContainer(jewel);
-        contentPane.add(jewel5);
-
-        contentPane.add(new JLabel("Jewel 6"));
-        jewel6 = new GearContainer(jewel);
-        contentPane.add(jewel6);
+        jewels = new ArrayList<>();
+        initList("Jewel", contentPane, jewels, UI_JEWELS, jewel);
 
         contentPane.add(new JLabel("Talisman bracelet"));
         braceletTalisman = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("bracelet_talisman")));
@@ -266,29 +223,8 @@ public class ProfileView {
 
         List<String> talisman = manager.getProfileService().loadFile(PathLoader.gear("talisman"));
 
-        contentPane.add(new JLabel("Talisman 1"));
-        talisman1 = new GearContainer(talisman);
-        contentPane.add(talisman1);
-
-        contentPane.add(new JLabel("Talisman 2"));
-        talisman2 = new GearContainer(talisman);
-        contentPane.add(talisman2);
-
-        contentPane.add(new JLabel("Talisman 3"));
-        talisman3 = new GearContainer(talisman);
-        contentPane.add(talisman3);
-
-        contentPane.add(new JLabel("Talisman 4"));
-        talisman4 = new GearContainer(talisman);
-        contentPane.add(talisman4);
-
-        contentPane.add(new JLabel("Talisman 5"));
-        talisman5 = new GearContainer(talisman);
-        contentPane.add(talisman5);
-
-        contentPane.add(new JLabel("Talisman 6"));
-        talisman6 = new GearContainer(talisman);
-        contentPane.add(talisman6);
+        talismans = new ArrayList<>();
+        initList("Talisman", contentPane, talismans, UI_TALISMANS, talisman);
 
         contentPane.add(new JLabel("Agathion bracelet"));
         braceletAgathions = new GearContainer(manager.getProfileService().loadFile(PathLoader.gear("bracelet_agathions")));
@@ -296,79 +232,21 @@ public class ProfileView {
 
         List<String> agathion = manager.getProfileService().loadFile(PathLoader.gear("agathion"));
 
-        contentPane.add(new JLabel("Agathion 1"));
-        agathion1 = new GearContainer(agathion);
-        contentPane.add(agathion1);
-
-        contentPane.add(new JLabel("Agathion 2"));
-        agathion2 = new GearContainer(agathion);
-        contentPane.add(agathion2);
-
-        contentPane.add(new JLabel("Agathion 3"));
-        agathion3 = new GearContainer(agathion);
-        contentPane.add(agathion3);
-
-        contentPane.add(new JLabel("Agathion 4"));
-        agathion4 = new GearContainer(agathion);
-        contentPane.add(agathion4);
-
-        contentPane.add(new JLabel("Agathion 5"));
-        agathion5 = new GearContainer(agathion);
-        contentPane.add(agathion5);
+        agathions = new ArrayList<>();
+        initList("Agathion ", contentPane, agathions, UI_AGATHIONS, agathion);
 
         List<String> dye = manager.getProfileService().loadFile(PathLoader.gear("dye"));
 
-        contentPane.add(new JLabel("Dye 1"));
-        dye1 = new GearContainer(dye);
-        contentPane.add(dye1);
+        dyes = new ArrayList<>();
+        initList("Dye ", contentPane, dyes, UI_DYES, dye);
 
-        contentPane.add(new JLabel("Dye 2"));
-        dye2 = new GearContainer(dye);
-        contentPane.add(dye2);
-
-        contentPane.add(new JLabel("Dye 3"));
-        dye3 = new GearContainer(dye);
-        contentPane.add(dye3);
-
-        contentPane.add(new JLabel("Dye 4"));
-        dye4 = new GearContainer(dye);
-        contentPane.add(dye4);
+        dolls = new ArrayList<>();
 
         List<String> doll = manager.getProfileService().loadFile(PathLoader.gear("doll"));
-
-        contentPane.add(new JLabel("Doll 1"));
-        doll1 = new GearContainer(doll);
-        contentPane.add(doll1);
-
-        contentPane.add(new JLabel("Doll 2"));
-        doll2 = new GearContainer(doll);
-        contentPane.add(doll2);
-
-        contentPane.add(new JLabel("Doll 3"));
-        doll3 = new GearContainer(doll);
-        contentPane.add(doll3);
-
-        contentPane.add(new JLabel("Doll 4"));
-        doll4 = new GearContainer(doll);
-        contentPane.add(doll4);
-
-        contentPane.add(new JLabel("Doll 5"));
-        doll5 = new GearContainer(doll);
-        contentPane.add(doll5);
-
-        contentPane.add(new JLabel("Doll 6"));
-        doll6 = new GearContainer(doll);
-        contentPane.add(doll6);
-
-        contentPane.add(new JLabel("Doll 7"));
-        doll7 = new GearContainer(doll);
-        contentPane.add(doll7);
-
-        contentPane.add(new JLabel("Doll 8"));
-        doll8 = new GearContainer(doll);
-        contentPane.add(doll8);
+        initList("Doll ", contentPane, dolls, 10, doll);
 
         if (profile != null) {
+
             cbProfession.setSelectedItem(profile.getProfession());
             lvlF.setText(String.valueOf(profile.getLvl()));
             pAtkF.setText(String.valueOf(profile.getPAtk()));
@@ -382,7 +260,7 @@ public class ProfileView {
             wit.setText(String.valueOf(profile.getWit()));
             mental.setText(String.valueOf(profile.getMental()));
 
-            gear = profile.getGear();
+            Gear gear = profile.getGear();
             if (gear != null) {
                 headAccessories1.setGearItem(gear.getHeadAccessories1());
                 headAccessories2.setGearItem(gear.getHeadAccessories2());
@@ -404,41 +282,44 @@ public class ProfileView {
                 earring2.setGearItem(gear.getEarring2());
 
                 brooches.setGearItem(gear.getBrooches());
-                jewel1.setGearItem(gear.getJewel1());
-                jewel2.setGearItem(gear.getJewel2());
-                jewel3.setGearItem(gear.getJewel3());
-                jewel4.setGearItem(gear.getJewel4());
-                jewel5.setGearItem(gear.getJewel5());
-                jewel6.setGearItem(gear.getJewel6());
-
                 braceletTalisman.setGearItem(gear.getBraceletTalisman());
-                talisman1.setGearItem(gear.getTalisman1());
-                talisman2.setGearItem(gear.getTalisman2());
-                talisman3.setGearItem(gear.getTalisman3());
-                talisman4.setGearItem(gear.getTalisman4());
-                talisman5.setGearItem(gear.getTalisman5());
-                talisman6.setGearItem(gear.getTalisman6());
-
                 braceletAgathions.setGearItem(gear.getBraceletAgathions());
-                agathion1.setGearItem(gear.getAgathion1());
-                agathion2.setGearItem(gear.getAgathion2());
-                agathion3.setGearItem(gear.getAgathion3());
-                agathion4.setGearItem(gear.getAgathion4());
-                agathion5.setGearItem(gear.getAgathion5());
 
-                dye1.setGearItem(gear.getDye1());
-                dye2.setGearItem(gear.getDye2());
-                dye3.setGearItem(gear.getDye3());
-                dye4.setGearItem(gear.getDye4());
+                List<GearItem> gearJewels = gear.getJewels();
+                for (int i = 0; i < gearJewels.size(); i++) {
+                    GearItem gearItem = gearJewels.get(i);
+                    GearContainer gearContainer = jewels.get(i);
+                    gearContainer.setGearItem(gearItem);
+                }
 
-                doll1.setGearItem(gear.getDoll1());
-                doll2.setGearItem(gear.getDoll2());
-                doll3.setGearItem(gear.getDoll3());
-                doll4.setGearItem(gear.getDoll4());
-                doll5.setGearItem(gear.getDoll5());
-                doll6.setGearItem(gear.getDoll6());
-                doll7.setGearItem(gear.getDoll7());
-                doll8.setGearItem(gear.getDoll8());
+                List<GearItem> gearTalismans = gear.getTalismans();
+                for (int i = 0; i < gearTalismans.size(); i++) {
+                    GearItem gearItem = gearTalismans.get(i);
+                    GearContainer gearContainer = talismans.get(i);
+                    gearContainer.setGearItem(gearItem);
+                }
+
+                List<GearItem> gearAgathions = gear.getAgathions();
+                for (int i = 0; i < gearAgathions.size(); i++) {
+                    GearItem gearItem = gearAgathions.get(i);
+                    GearContainer gearContainer = agathions.get(i);
+                    gearContainer.setGearItem(gearItem);
+                }
+
+                List<GearItem> gearDyes = gear.getDyes();
+                for (int i = 0; i < gearDyes.size(); i++) {
+                    GearItem gearItem = gearDyes.get(i);
+                    GearContainer gearContainer = dyes.get(i);
+                    gearContainer.setGearItem(gearItem);
+                }
+
+                List<GearItem> gearDolls = gear.getDolls();
+                for (int i = 0; i < gearDolls.size(); i++) {
+                    GearItem gearItem = gearDolls.get(i);
+                    GearContainer gearContainer = dolls.get(i);
+                    gearContainer.setGearItem(gearItem);
+                }
+
             }
         }
 
@@ -458,5 +339,15 @@ public class ProfileView {
         frame.setAlwaysOnTop(true);
         frame.setResizable(false);
         frame.setVisible(true);
+    }
+
+    private void initList(String name, Container contentPane, List<GearContainer> containerList, Integer count, List<String> variableList) {
+        int size = count != null ? count : variableList.size() - 1;
+        for (int i = 0; i < size; i++) {
+            contentPane.add(new JLabel(name + (i + 1)));
+            GearContainer container = new GearContainer(variableList);
+            contentPane.add(container);
+            containerList.add(container);
+        }
     }
 }

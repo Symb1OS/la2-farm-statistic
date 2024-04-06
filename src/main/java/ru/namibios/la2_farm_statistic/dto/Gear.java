@@ -2,6 +2,9 @@ package ru.namibios.la2_farm_statistic.dto;
 
 import lombok.Data;
 
+import java.util.LinkedList;
+import java.util.List;
+
 @Data
 public class Gear {
 
@@ -25,39 +28,19 @@ public class Gear {
     private GearItem ring2;
 
     private GearItem brooches;
-    private GearItem jewel1;
-    private GearItem jewel2;
-    private GearItem jewel3;
-    private GearItem jewel4;
-    private GearItem jewel5;
-    private GearItem jewel6;
+    private List<GearItem> jewels = new LinkedList<>();
 
     private GearItem braceletTalisman;
-    private GearItem talisman1;
-    private GearItem talisman2;
-    private GearItem talisman3;
-    private GearItem talisman4;
-    private GearItem talisman5;
-    private GearItem talisman6;
+
+    private List<GearItem> talismans = new LinkedList<>();
 
     private GearItem braceletAgathions;
-    private GearItem agathion1;
-    private GearItem agathion2;
-    private GearItem agathion3;
-    private GearItem agathion4;
-    private GearItem agathion5;
 
-    private GearItem dye1;
-    private GearItem dye2;
-    private GearItem dye3;
-    private GearItem dye4;
+    private List<GearItem> agathions = new LinkedList<>();
 
-    private GearItem doll1;
-    private GearItem doll2;
-    private GearItem doll3;
-    private GearItem doll4;
-    private GearItem doll5;
-    private GearItem doll6;
-    private GearItem doll7;
-    private GearItem doll8;
+    private List<GearItem> dyes = new LinkedList<>();
+
+
+    private List<GearItem> dolls = new LinkedList<>();
+
 }
